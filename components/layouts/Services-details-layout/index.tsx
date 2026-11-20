@@ -16,7 +16,10 @@ interface ServicesDetailsLayoutProps {
   apiData?: any;
 }
 
-const ServicesDetailsLayout = ({ slug, apiData }: ServicesDetailsLayoutProps) => {
+const ServicesDetailsLayout = ({
+  slug,
+  apiData,
+}: ServicesDetailsLayoutProps) => {
   const { details, setDetails } = usePageData();
   const { startLoading, stopLoading } = useLoading();
   const pathname = usePathname();
@@ -65,7 +68,10 @@ const ServicesDetailsLayout = ({ slug, apiData }: ServicesDetailsLayoutProps) =>
           setDetails(mergedWebsiteData as any);
         }
       } catch (error) {
-        console.error("Error fetching services details page data from pages/3", error);
+        console.error(
+          "Error fetching services details page data from pages/3",
+          error,
+        );
       } finally {
         if (isMounted) {
           stopLoading();
@@ -82,12 +88,20 @@ const ServicesDetailsLayout = ({ slug, apiData }: ServicesDetailsLayoutProps) =>
   }, [slug, pathname, setDetails, startLoading, stopLoading]);
 
   // Extract service areas list from fresh pageData if available
-  const serviceAreasSection = pageData?.sections?.find((s: any) => s.sectionKey === "service_areas");
-  const displayServiceAreas = serviceAreasSection?.data?.section_Data || details?.homepage?.service_area?.section_Data;
+  const serviceAreasSection = pageData?.sections?.find(
+    (s: any) => s.sectionKey === "service_areas",
+  );
+  const displayServiceAreas =
+    serviceAreasSection?.data?.section_Data ||
+    details?.homepage?.service_area?.section_Data;
 
   return (
     <div>
-      <ServicesDetailsHeroSection apiData={apiData} pageData={pageData} slug={slug} />
+      <ServicesDetailsHeroSection
+        apiData={apiData}
+        pageData={pageData}
+        slug={slug}
+      />
       <QuickLinksDetails pageData={pageData} slug={slug} />
       <ServiceAreas data={displayServiceAreas} />
     </div>

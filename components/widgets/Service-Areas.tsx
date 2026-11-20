@@ -29,12 +29,13 @@ const ServiceAreas = ({ data, limit }: ServiceAreasProps) => {
   const { details } = usePageData();
   const pathname = usePathname();
   const [showAll, setShowAll] = useState(false);
-  
+
   let displayData = data || details?.homepage?.service_area?.section_Data || [];
 
   if (limit && !showAll) {
     displayData = displayData.slice(0, limit);
   }
+
   return (
     <Box sx={{ py: 10 }}>
       <Container maxWidth="lg">
@@ -46,7 +47,9 @@ const ServiceAreas = ({ data, limit }: ServiceAreasProps) => {
         >
           <Box data-aos="fade-up" suppressHydrationWarning>
             <HeadingStar
-              title={details?.homepage?.service_area?.sectionTitle || "Service Area"}
+              title={
+                details?.homepage?.service_area?.sectionTitle || "Service Area"
+              }
             />
             <Typography
               sx={{
@@ -57,7 +60,8 @@ const ServiceAreas = ({ data, limit }: ServiceAreasProps) => {
                 width: { lg: "70%", xs: "100%" },
               }}
             >
-              {details?.homepage?.service_area?.heading || "A Range Of Practice Areas"}
+              {details?.homepage?.service_area?.heading ||
+                "A Range Of Practice Areas"}
             </Typography>
           </Box>
           {details?.homepage?.service_area?.img && (
@@ -85,7 +89,7 @@ const ServiceAreas = ({ data, limit }: ServiceAreasProps) => {
                 style={{ textDecoration: "none", color: "inherit" }}
               >
                 <ServiceAreaCard
-                  img={val.img}
+                  img={val.imageDownloadUrl}
                   title={val.title}
                   description={val.description}
                   serialNumber={val.serialNumber}
