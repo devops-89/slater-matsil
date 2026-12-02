@@ -23,8 +23,16 @@ const InsightsCard = ({
   const router = useRouter();
   const isPreview = pathname?.includes("/pages") || pathname?.includes("/manage-");
   const rawUrl = (externalUrl || url)?.trim() || "";
-  const isExternal = rawUrl.startsWith("http://") || rawUrl.startsWith("https://");
-  const linkHref = isPreview ? "/pages/insights" : (rawUrl || `/insights/${slug}`);
+  const looksLikeExternalWithoutProtocol =
+    Boolean(rawUrl) &&
+    !rawUrl.startsWith("/") &&
+    !rawUrl.startsWith("#") &&
+    !rawUrl.startsWith("http://") &&
+    !rawUrl.startsWith("https://") &&
+    (rawUrl.startsWith("www.") || /^[a-z0-9-]+(\.[a-z0-9-]+)+([/?#].*)?$/i.test(rawUrl));
+  const normalizedUrl = looksLikeExternalWithoutProtocol ? `https://${rawUrl}` : rawUrl;
+  const isExternal = normalizedUrl.startsWith("http://") || normalizedUrl.startsWith("https://");
+  const linkHref = isPreview ? "/pages/insights" : (normalizedUrl || `/insights/${slug}`);
 
   const cardContent = (
     <Box

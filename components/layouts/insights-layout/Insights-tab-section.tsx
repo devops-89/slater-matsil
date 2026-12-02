@@ -51,7 +51,6 @@ const InsightsTabSection = () => {
   }, [value, details, startLoading, stopLoading]);
 
   const insightsData = (() => {
-    // Ensure API insights are sorted newest first
     const allData = [...apiInsights]
       .sort((a, b) => {
         const orderA = a.order !== undefined && a.order !== null ? Number(a.order) : 999999;

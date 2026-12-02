@@ -33,7 +33,7 @@ const InsightsSection = () => {
     title: insight.insightTitle || insight.title,
     category: insight.category,
     bgColor: insight.cardTheme || COLORS.PRIMARY_BLUE,
-    slug: insight.id.toString(),
+    slug: insight.id ? insight.id.toString() : (insight.slug || ""),
     url: insight.externalUrl || insight.url || insight.link || insight.redirectUrl || (typeof insight.title === "string" && (insight.title.startsWith("http") || insight.title.startsWith("/")) ? insight.title : "") || "",
     externalUrl: insight.externalUrl || insight.url || "",
   })) : details?.insightsPage?.insightsData || [];

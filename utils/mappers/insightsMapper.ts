@@ -1,4 +1,5 @@
 import { getCleanImageUrl, getValidImageUrl } from "./commonMapper";
+import { generateSlug } from "../generateSlug";
 
 export const mapInsightsStateToBackend = (state: any) => {
   return [
@@ -123,5 +124,90 @@ export const mapBackendToInsightDetailState = (apiInsight: any) => {
       shareLabel: "Share",
     },
     contentSections: secMap,
+  };
+};
+
+export interface InsightNavItem {
+  slug: string;
+  name: string;
+}
+
+export interface InsightNavigation {
+  prev: InsightNavItem | null;
+  next: InsightNavItem | null;
+}
+
+const getExternalInsightUrl = (insight: any): string => {
+  const raw =
+    insight?.externalUrl ||
+    insight?.url ||
+    insight?.link ||
+    insight?.redirectUrl ||
+    (typeof insight?.title === "string" &&
+    (insight.title.startsWith("http") || insight.title.startsWith("/"))
+      ? insight.title
+      : "") ||
+    "";
+  return typeof raw === "string" ? raw.trim() : "";
+};
+
+export const computeInsightNavigation = (
+  currentSlug: string,
+  items: any[],
+  isStaticList = false
+): InsightNavigation => {
+  const normalizedTarget = decodeURIComponent(currentSlug || "").trim().toLowerCase();
+  if (!normalizedTarget || !Array.isArray(items) || items.length === 0) {
+    return { prev: null, next: null };
+  }
+
+  const ordered = isStaticList
+    ? items
+    : [...items]
+        .sort((a, b) => {
+          const orderA = a?.order !== undefined && a?.order !== null ? Number(a.order) : 999999;
+          const orderB = b?.order !== undefined && b?.order !== null ? Number(b.order) : 999999;
+          return orderA - orderB;
+        })
+        .filter((item) => {
+          const slug = item?.id !== undefined && item?.id !== null ? String(item.id) : (item?.slug || "");
+          const isCurrent =
+            slug.toLowerCase() === normalizedTarget ||
+            (item?.slug || "").toLowerCase().trim() === normalizedTarget;
+          return isCurrent || !getExternalInsightUrl(item);
+        });
+
+  const navList: InsightNavItem[] = ordered
+    .map((item) => {
+      if (isStaticList) {
+        return {
+          slug: String(item.slug || ""),
+          name: item.hero?.name || item.hero?.guide || item.slug || "View Insight",
+        };
+      }
+      const slug = item?.id !== undefined && item?.id !== null ? String(item.id) : String(item?.slug || "");
+      const name =
+        item?.insightTitle ||
+        item?.title ||
+        item?.personName ||
+        item?.guideOrganization ||
+        "View Insight";
+      return { slug, name };
+    })
+    .filter((entry) => Boolean(entry.slug));
+
+  const currentIndex = navList.findIndex(
+    (entry) =>
+      entry.slug.toLowerCase() === normalizedTarget ||
+      generateSlug(entry.name) === normalizedTarget
+  );
+
+  if (currentIndex === -1) {
+    return { prev: null, next: null };
+  }
+
+  return {
+    prev: currentIndex > 0 ? navList[currentIndex - 1] : null,
+    next: currentIndex < navList.length - 1 ? navList[currentIndex + 1] : null,
   };
 };
