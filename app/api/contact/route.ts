@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { verifyReCaptcha } from "@/utils/recaptcha";
-import { isValidEmail, isValidName } from "@/utils/validators";
+import { isValidEmail, isValidName } from "@/utils/inputValidators";
 
 // ENV VARIABLES
 const MAILCHIMP_API_KEY = process.env.MAILCHIMP_API_KEY!;

@@ -1,5 +1,5 @@
 import { verifyReCaptcha } from "@/utils/recaptcha";
-import { isValidEmail, isValidName } from "@/utils/validators";
+import { isValidEmail, isValidName } from "@/utils/inputValidators";
 import { NextResponse } from "next/server";
 
 // Mailchimp API credentials from environment variables

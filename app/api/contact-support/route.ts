@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getBackendOrigin } from "@/utils/serverBackend";
-import { isValidEmail, isValidName } from "@/utils/validators";
+import { isValidEmail, isValidName } from "@/utils/inputValidators";
 
 export async function POST(req: Request) {
   try {
