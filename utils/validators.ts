@@ -134,16 +134,41 @@ export const sanitizePhoneInput = (
 };
 
 /**
+ * Sanitizes name input to allow only letters and spaces,
+ * stripping digits and special characters and collapsing extra spaces.
+ */
+export const sanitizeNameInput = (value: string): string => {
+  if (!value) return value;
+  return value
+    .replace(/[^\p{L}\s]/gu, "")
+    .replace(/^\s+/, "")
+    .replace(/\s{2,}/g, " ");
+};
+
+/**
+ * Validates that a name contains only letters and spaces (non-empty after trim).
+ */
+export const isValidName = (name: string | null | undefined): boolean => {
+  if (!name || typeof name !== "string") return false;
+  const trimmed = name.trim();
+  if (!trimmed) return false;
+  return /^[\p{L}]+(?:\s[\p{L}]+)*$/u.test(trimmed);
+};
+
+/**
  * Validates whether an email has a standard structure and a valid TLD.
- * Rejects invalid extensions like .commss, .orgsss, .coom, etc.
+ * Rejects special characters outside alphanumeric, dot, underscore, and hyphen,
+ * as well as invalid extensions like .commss, .orgsss, .coom, etc.
  */
 export const isValidEmail = (email: string | null | undefined): boolean => {
   if (!email || typeof email !== "string") return false;
 
   const trimmed = email.trim();
+  if (!trimmed || trimmed.includes("..")) return false;
 
-  // Standard format check: <local>@<domain>.<tld>
-  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.([a-zA-Z]{2,10})$/;
+  // Standard format check: <local>@<domain>.<tld> without special characters
+  const emailRegex =
+    /^[a-zA-Z0-9](?:[a-zA-Z0-9._-]*[a-zA-Z0-9])?@[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?)*\.([a-zA-Z]{2,10})$/;
   if (!emailRegex.test(trimmed)) return false;
 
   const lastDotIndex = trimmed.lastIndexOf(".");
@@ -174,7 +199,21 @@ export const isValidEmail = (email: string | null | undefined): boolean => {
 export const sanitizeEmailInput = (value: string): string => {
   if (!value) return value;
 
-  let sanitized = value;
+  let sanitized = value.replace(/[^a-zA-Z0-9._@-]/g, "");
+
+  const atIndex = sanitized.indexOf("@");
+  if (atIndex !== -1) {
+    const localPart = sanitized.slice(0, atIndex).replace(/\.{2,}/g, ".");
+    const domainPart = sanitized
+      .slice(atIndex + 1)
+      .replace(/@/g, "")
+      .replace(/_/g, "")
+      .replace(/\.{2,}/g, ".");
+    sanitized = `${localPart}@${domainPart}`;
+  } else {
+    sanitized = sanitized.replace(/\.{2,}/g, ".");
+  }
+
   // If user typed .commss or .coms after .com, strip the extra typo characters
   sanitized = sanitized.replace(/\.com([a-z]+)$/i, (match, extra) => {
     if (/^m+s*$/i.test(extra) || /^s+$/i.test(extra) || /^m+$/i.test(extra)) {

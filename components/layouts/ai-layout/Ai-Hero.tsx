@@ -86,7 +86,7 @@ const AiHero = ({ apiData }: { apiData?: any }) => {
                 fontWeight: 400,
                 lineHeight: { lg: "28px", xs: "24px" },
                 mb: 4,
-                textAlign: "justify",
+                textAlign: { xs: "left", md: "justify" },
               }}
             >
               {heroData?.description ||

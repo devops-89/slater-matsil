@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { verifyReCaptcha } from "@/utils/recaptcha";
+import { isValidEmail, isValidName } from "@/utils/validators";
 
 // ENV VARIABLES
 const MAILCHIMP_API_KEY = process.env.MAILCHIMP_API_KEY!;
@@ -30,6 +31,17 @@ export async function POST(req: Request) {
     if (!email || !firstName) {
       return NextResponse.json(
         { error: "Missing required fields" },
+        { status: 400 },
+      );
+    }
+
+    if (
+      !isValidName(firstName) ||
+      (lastName !== undefined && lastName !== "" && !isValidName(lastName)) ||
+      !isValidEmail(email)
+    ) {
+      return NextResponse.json(
+        { error: "Invalid characters in name or email" },
         { status: 400 },
       );
     }

@@ -33,18 +33,31 @@ import { AdapterMoment } from "@mui/x-date-pickers/AdapterMoment";
 import { useFormik } from "formik";
 import { useRef, useState } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
-import { isValidEmail, sanitizeEmailInput } from "@/utils/validators";
+import {
+  isValidEmail,
+  isValidName,
+  sanitizeEmailInput,
+  sanitizeNameInput,
+} from "@/utils/validators";
 import moment from "moment";
 import * as Yup from "yup";
 
 const validationSchema = Yup.object({
-  name: Yup.string().required("Name is required"),
+  name: Yup.string()
+    .required("Name is required")
+    .test(
+      "valid-name",
+      "Name must not contain special characters or numbers",
+      (value) => isValidName(value)
+    ),
   email: Yup.string()
     .required("Email is required")
     .email("Invalid email address")
-    .test("valid-tld", "Please enter a valid email address with a valid domain extension", (value) => {
-      return isValidEmail(value);
-    }),
+    .test(
+      "valid-tld",
+      "Please enter a valid email address without special characters",
+      (value) => isValidEmail(value)
+    ),
   service: Yup.object().nullable().required("Service is required"),
   date: Yup.mixed()
     .nullable()
@@ -85,11 +98,11 @@ const ContactForm = ({ details }: { details?: any }) => {
 
       try {
         const payload = {
-          name: values.name,
-          email: values.email,
+          name: values.name.trim(),
+          email: values.email.trim(),
           service: values.service?.label,
           appointmentDate: values.date ? (values.date as any).format("YYYY-MM-DD") : null,
-          message: values.message,
+          message: values.message.trim(),
           agreedToTerms: values.terms,
         };
 
@@ -148,7 +161,10 @@ const ContactForm = ({ details }: { details?: any }) => {
             id="name"
             name="name"
             value={formik.values.name}
-            onChange={formik.handleChange}
+            onChange={(e) => {
+              const val = sanitizeNameInput(e.target.value);
+              formik.setFieldValue("name", val);
+            }}
             onBlur={formik.handleBlur}
             error={formik.touched.name && Boolean(formik.errors.name)}
             helperText={formik.touched.name && (formik.errors.name as string)}

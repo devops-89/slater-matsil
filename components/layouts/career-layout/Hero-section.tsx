@@ -110,7 +110,7 @@ const HeroSection = ({ apiData }: { apiData?: any }) => {
               fontFamily: adelle.style.fontFamily,
               fontWeight: 500,
               color: COLORS.PRIMARY_BLUE,
-              textAlign: "justify",
+              textAlign: { xs: "left", md: "justify" },
               lineHeight: { lg: "45px", xs: "25px" },
             }}
           >

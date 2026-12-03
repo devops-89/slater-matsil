@@ -296,7 +296,7 @@ const PracticeGroupSection = () => {
                     lineHeight: { lg: "32px", xs: "24px" },
                     color: COLORS.TEXT_PRIMARY_4,
                     mt: 2,
-                    textAlign: "justify",
+                    textAlign: { xs: "left", md: "justify" },
                   }}
                 >
                   {data?.description2}

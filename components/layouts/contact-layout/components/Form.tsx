@@ -16,18 +16,39 @@ import { useFormik } from "formik";
 import { MuiTelInput } from "mui-tel-input";
 import { useRef, useState } from "react";
 import ReCAPTCHA from "react-google-recaptcha";
-import { isValidEmail, isValidPhone, sanitizeEmailInput, sanitizePhoneInput } from "@/utils/validators";
+import {
+  isValidEmail,
+  isValidName,
+  isValidPhone,
+  sanitizeEmailInput,
+  sanitizeNameInput,
+  sanitizePhoneInput,
+} from "@/utils/validators";
 import * as Yup from "yup";
 
 const validationSchema = Yup.object({
-  firstName: Yup.string().required("First name is required"),
-  lastName: Yup.string().required("Last name is required"),
+  firstName: Yup.string()
+    .required("First name is required")
+    .test(
+      "valid-first-name",
+      "First name must not contain special characters or numbers",
+      (value) => isValidName(value)
+    ),
+  lastName: Yup.string()
+    .required("Last name is required")
+    .test(
+      "valid-last-name",
+      "Last name must not contain special characters or numbers",
+      (value) => isValidName(value)
+    ),
   email: Yup.string()
     .required("Email is required")
     .email("Invalid email address")
-    .test("valid-tld", "Please enter a valid email address with a valid domain extension", (value) => {
-      return isValidEmail(value);
-    }),
+    .test(
+      "valid-tld",
+      "Please enter a valid email address without special characters",
+      (value) => isValidEmail(value)
+    ),
   phoneNumber: Yup.string()
     .required("Phone number is required")
     .test("valid-phone", "Please enter a valid phone number", (value) => {
@@ -62,13 +83,13 @@ const Form = () => {
 
       try {
         const payload = {
-          firstName: values.firstName,
-          lastName: values.lastName,
-          email: values.email,
+          firstName: values.firstName.trim(),
+          lastName: values.lastName.trim(),
+          email: values.email.trim(),
           countryCode: "+1", // Add a default country code if not parsed
           phoneNumber: values.phoneNumber,
-          company: values.company,
-          message: values.message,
+          company: values.company.trim(),
+          message: values.message.trim(),
         };
         
         const response = await UserControllers.contactSupport(payload);
@@ -122,7 +143,10 @@ const Form = () => {
               id="firstName"
               name="firstName"
               value={formik.values.firstName}
-              onChange={formik.handleChange}
+              onChange={(e) => {
+                const val = sanitizeNameInput(e.target.value);
+                formik.setFieldValue("firstName", val);
+              }}
               onBlur={formik.handleBlur}
               error={
                 formik.touched.firstName && Boolean(formik.errors.firstName)
@@ -144,7 +168,10 @@ const Form = () => {
               id="lastName"
               name="lastName"
               value={formik.values.lastName}
-              onChange={formik.handleChange}
+              onChange={(e) => {
+                const val = sanitizeNameInput(e.target.value);
+                formik.setFieldValue("lastName", val);
+              }}
               onBlur={formik.handleBlur}
               error={formik.touched.lastName && Boolean(formik.errors.lastName)}
               helperText={formik.touched.lastName && formik.errors.lastName}

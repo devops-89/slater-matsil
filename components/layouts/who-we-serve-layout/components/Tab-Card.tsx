@@ -19,7 +19,7 @@ const TabCard = ({ bigDescription, quote, data }: TAB_CARD_DATA_PROPS) => {
                 lineHeight: { lg: "42px", xs: "25px" },
                 textTransform: "capitalize",
                 mt: 4,
-                textAlign: "justify",
+                textAlign: { xs: "left", md: "justify" },
               }}
             >
               {bigDescription}
@@ -58,7 +58,7 @@ const TabCard = ({ bigDescription, quote, data }: TAB_CARD_DATA_PROPS) => {
                     lineHeight: { lg: "30px", xs: "20px" },
                     color: COLORS.TEXT_PRIMARY_4,
                     mt: 0,
-                    textAlign: "justify",
+                    textAlign: { xs: "left", md: "justify" },
                   }}
                 >
                   {val.description}
@@ -78,7 +78,7 @@ const TabCard = ({ bigDescription, quote, data }: TAB_CARD_DATA_PROPS) => {
                     lineHeight: { lg: "30px", xs: "20px" },
                     color: COLORS.TEXT_PRIMARY_4,
                     mt: 0,
-                    textAlign: "justify",
+                    textAlign: { xs: "left", md: "justify" },
                   }}
                 >
                   {val.description}

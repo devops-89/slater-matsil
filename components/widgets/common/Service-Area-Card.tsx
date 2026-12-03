@@ -91,7 +91,7 @@ const ServiceAreaCard = ({
 
       <Typography
         sx={{
-          textAlign: "justify",
+          textAlign: { xs: "left", md: "justify" },
           fontFamily: adelle.style.fontFamily,
           fontWeight: 400,
           fontSize: 16,

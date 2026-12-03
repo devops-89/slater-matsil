@@ -1,4 +1,5 @@
 import { verifyReCaptcha } from "@/utils/recaptcha";
+import { isValidEmail, isValidName } from "@/utils/validators";
 import { NextResponse } from "next/server";
 
 // Mailchimp API credentials from environment variables
@@ -10,6 +11,13 @@ export async function POST(req: Request) {
   try {
     const body = await req.json();
     const { name, email, service, date, time, message, recaptchaToken } = body;
+
+    if (!isValidName(name) || !isValidEmail(email)) {
+      return NextResponse.json(
+        { error: "Invalid characters in name or email" },
+        { status: 400 },
+      );
+    }
 
     // Verify reCAPTCHA
     if (recaptchaToken) {

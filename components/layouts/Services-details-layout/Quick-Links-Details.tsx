@@ -260,8 +260,8 @@ const QuickLinksDetails = ({ slug: propSlug, pageData }: QuickLinksDetailsProps)
                   lineHeight: "34px",
                   textTransform: "none",
                   mb: 4,
-                  textAlign: "justify",
-                  textJustify: "inter-word",
+                  textAlign: { xs: "left", md: "justify" },
+                  textJustify: { xs: "auto", md: "inter-word" },
                 }}
               >
                 {val.description}

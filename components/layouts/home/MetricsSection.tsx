@@ -70,7 +70,7 @@ const MetricsSection: React.FC = (): JSX.Element => {
                 fontWeight: 400,
                 fontFamily: adelle.style.fontFamily,
                 lineHeight: { lg: "30px", xs: "20px" },
-                textAlign: "justify",
+                textAlign: { xs: "left", md: "justify" },
                 mt: 2,
               }}
             >
@@ -83,7 +83,7 @@ const MetricsSection: React.FC = (): JSX.Element => {
                 fontWeight: 400,
                 fontFamily: adelle.style.fontFamily,
                 lineHeight: { lg: "30px", xs: "20px" },
-                textAlign: "justify",
+                textAlign: { xs: "left", md: "justify" },
                 mt: 2,
               }}
             >

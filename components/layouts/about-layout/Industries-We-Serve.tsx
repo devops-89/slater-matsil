@@ -79,7 +79,7 @@ const IndustriesWeServe = () => {
               sx={{
                 fontFamily: adelle.style.fontFamily,
                 fontSize: { lg: 20, xs: 15 },
-                textAlign: "justify",
+                textAlign: { xs: "left", md: "justify" },
                 fontWeight: 300,
                 lineHeight: { lg: "30px", xs: "25px" },
                 mt: 3,

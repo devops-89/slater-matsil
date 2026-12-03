@@ -157,7 +157,7 @@ const Whoweserve = () => {
                   fontFamily: adelle.style.fontFamily,
                   color: COLORS.TEXT_PRIMARY,
                   fontWeight: 400,
-                  textAlign: "justify",
+                  textAlign: { xs: "left", md: "justify" },
                 }}
               >
                 {details?.homepage?.who_we_serve?.rightSection?.description || "From Fortune 100 firms to high-tech start-ups, Slater Matsil represents clients whose ideas are shaping our world."}

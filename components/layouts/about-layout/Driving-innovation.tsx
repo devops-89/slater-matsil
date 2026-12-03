@@ -34,7 +34,7 @@ const DrivingInnovation = () => {
                     color: COLORS.TEXT_TERTIARY,
                     fontWeight: 400,
                     lineHeight: { lg: "31px", xs: "20px" },
-                    textAlign: "justify",
+                    textAlign: { xs: "left", md: "justify" },
                     mt: 2,
                   }}
                 >

@@ -68,7 +68,7 @@ const AboutSection = () => {
                   mb: 3,
                   fontSize: 20,
                   fontFamily: adelle.style.fontFamily,
-                  textAlign: "justify",
+                  textAlign: { xs: "left", md: "justify" },
                 }}
               >
                 {details?.homepage?.aboutSection?.description ||

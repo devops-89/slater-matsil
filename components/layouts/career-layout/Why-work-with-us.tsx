@@ -70,7 +70,7 @@ const WhyWorkWithus = () => {
             fontWeight: 400,
             lineHeight: "36px",
             mt: 3,
-            textAlign: "justify",
+            textAlign: { xs: "left", md: "justify" },
           }}
         >
           {data?.shortDescription}

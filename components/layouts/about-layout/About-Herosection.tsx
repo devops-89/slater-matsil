@@ -44,7 +44,7 @@ const AboutHerosection = ({ apiData }: { apiData?: any }) => {
                 color: COLORS.TEXT_TERTIARY,
                 fontWeight: 400,
                 lineHeight: { lg: "31px", xs: "20px" },
-                textAlign: "justify",
+                textAlign: { xs: "left", md: "justify" },
               }}
             >
               {details?.aboutPage?.heroSection?.description}
