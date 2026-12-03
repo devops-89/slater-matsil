@@ -37,7 +37,11 @@ const InsightsDetailsLayout = ({
   const [isLoadingFallback, setIsLoadingFallback] = useState(!initialData && !storeData);
   const [notFoundState, setNotFoundState] = useState(false);
 
-  const data = storeData || initialData || fallbackData;
+  const matchedStoreData =
+    storeData && (!rawSlug || String(storeData.slug || "").toLowerCase() === rawSlug.toLowerCase())
+      ? storeData
+      : null;
+  const data = initialData || matchedStoreData || fallbackData;
 
   useEffect(() => {
     if (initialData) {
@@ -48,7 +52,7 @@ const InsightsDetailsLayout = ({
   }, [initialData, setInsightDetailsData]);
 
   useEffect(() => {
-    if (initialData || storeData || !rawSlug) return;
+    if (initialData || matchedStoreData || !rawSlug) return;
 
     let isMounted = true;
     const loadInsight = async () => {
@@ -119,7 +123,7 @@ const InsightsDetailsLayout = ({
     return () => {
       isMounted = false;
     };
-  }, [initialData, storeData, rawSlug, setInsightDetailsData]);
+  }, [initialData, matchedStoreData, rawSlug, setInsightDetailsData]);
 
   const [navigation, setNavigation] = useState<InsightNavigation>(
     initialNavigation || { prev: null, next: null }

@@ -90,12 +90,12 @@ const InsightsDetailsHeroSection = ({ data: propData }: InsightsDetailsHeroSecti
                   <Box
                     sx={{
                       position: "relative",
-                      width: { xs: 240, sm: 320, md: 400 },
-                      height: { xs: 240, sm: 320, md: 400 },
+                      width: { xs: 220, sm: 270, md: 320 },
+                      height: { xs: 220, sm: 270, md: 320 },
                       flexShrink: 0,
                       borderRadius: "50%",
                       overflow: "hidden",
-                      bgcolor: "#ECF8F8",
+                      bgcolor: "transparent",
                       boxShadow: "0 20px 40px rgba(0,0,0,0.1)",
                     }}
                   >
@@ -103,12 +103,12 @@ const InsightsDetailsHeroSection = ({ data: propData }: InsightsDetailsHeroSecti
                       src={hero.profileImage}
                       alt={hero.name || "Profile"}
                       fill
-                      sizes="(max-width: 600px) 240px, (max-width: 900px) 320px, 400px"
+                      sizes="(max-width: 600px) 220px, (max-width: 900px) 270px, 320px"
                       skeletonVariant="circular"
                       skeletonBg="rgba(13, 95, 110, 0.12)"
                       style={{
-                        objectFit: "contain",
-                        objectPosition: "center",
+                        objectFit: "cover",
+                        objectPosition: "top center",
                       }}
                       priority
                     />

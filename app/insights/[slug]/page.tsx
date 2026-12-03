@@ -207,6 +207,7 @@ export default async function InsightDetailPage({ params }: Props) {
     <Box>
       <InsightDetailsStoreInitializer apiData={insight} />
       <InsightsDetailsLayout
+        key={slug}
         initialData={insight}
         initialNavigation={navigation}
       />

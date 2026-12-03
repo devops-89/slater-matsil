@@ -177,29 +177,88 @@ export const computeInsightNavigation = (
           return isCurrent || !getExternalInsightUrl(item);
         });
 
-  const navList: InsightNavItem[] = ordered
+  const seenSlugs = new Set<string>();
+  const rawNavList = ordered
     .map((item) => {
       if (isStaticList) {
+        const slug = String(item.slug || "").trim();
+        const baseName =
+          item.hero?.name || item.hero?.guide || slug || "View Insight";
         return {
-          slug: String(item.slug || ""),
-          name: item.hero?.name || item.hero?.guide || item.slug || "View Insight",
+          slug,
+          baseName: String(baseName).trim(),
+          person: String(item.hero?.name || "").trim(),
+          guide: String(item.hero?.guide || "").trim(),
+          years: String(item.hero?.yearsRanked || "").trim(),
         };
       }
-      const slug = item?.id !== undefined && item?.id !== null ? String(item.id) : String(item?.slug || "");
-      const name =
+      const slug =
+        item?.id !== undefined && item?.id !== null
+          ? String(item.id).trim()
+          : String(item?.slug || "").trim();
+      const baseName =
         item?.insightTitle ||
         item?.title ||
         item?.personName ||
         item?.guideOrganization ||
         "View Insight";
-      return { slug, name };
+      return {
+        slug,
+        baseName: String(baseName).trim(),
+        person: String(item?.personName || item?.name || "").trim(),
+        guide: String(item?.guideOrganization || item?.guide || "").trim(),
+        years: String(item?.yearsRankedDate || item?.yearsRanked || "").trim(),
+      };
     })
-    .filter((entry) => Boolean(entry.slug));
+    .filter((entry) => {
+      if (!entry.slug) return false;
+      const key = entry.slug.toLowerCase();
+      if (seenSlugs.has(key)) return false;
+      seenSlugs.add(key);
+      return true;
+    });
+
+  const nameCounts = new Map<string, number>();
+  for (const entry of rawNavList) {
+    const k = entry.baseName.toLowerCase();
+    nameCounts.set(k, (nameCounts.get(k) || 0) + 1);
+  }
+
+  const navList: InsightNavItem[] = rawNavList.map((entry) => {
+    const isDuplicateTitle = (nameCounts.get(entry.baseName.toLowerCase()) || 0) > 1;
+    if (!isDuplicateTitle) {
+      return { slug: entry.slug, name: entry.baseName };
+    }
+
+    const lowerBase = entry.baseName.toLowerCase();
+    const extras: string[] = [];
+    if (entry.person && !lowerBase.includes(entry.person.toLowerCase())) {
+      extras.push(entry.person);
+    }
+    if (entry.guide && !lowerBase.includes(entry.guide.toLowerCase())) {
+      extras.push(entry.guide);
+    }
+    if (
+      extras.length === 0 &&
+      entry.years &&
+      !lowerBase.includes(entry.years.toLowerCase())
+    ) {
+      extras.push(entry.years);
+    }
+
+    const disambiguated =
+      extras.length > 0
+        ? `${entry.baseName} — ${extras.join(" • ")}`
+        : entry.baseName;
+
+    return { slug: entry.slug, name: disambiguated };
+  });
 
   const currentIndex = navList.findIndex(
-    (entry) =>
+    (entry, idx) =>
       entry.slug.toLowerCase() === normalizedTarget ||
-      generateSlug(entry.name) === normalizedTarget
+      generateSlug(entry.name) === normalizedTarget ||
+      generateSlug(rawNavList[idx]?.baseName || "") === normalizedTarget
   );
 
   if (currentIndex === -1) {
