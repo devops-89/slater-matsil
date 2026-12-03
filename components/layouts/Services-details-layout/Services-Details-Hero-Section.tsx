@@ -1,5 +1,6 @@
 "use client";
 
+import OptimizedImage from "@/components/widgets/common/OptimizedImage";
 import { Box, Typography, Container } from "@mui/material";
 import React from "react";
 import heroImage from "@/services/details/practice-details-hero.jpg";
@@ -73,28 +74,38 @@ const ServicesDetailsHeroSection = ({ apiData, pageData, slug: propSlug }: Servi
     <div>
       <Container>
         <Box
-          style={{ backgroundImage: `url(${bgImg})` }}
           sx={{
-            height: "80vh",
+            height: { xs: "340px", sm: "420px", md: "80vh" },
             borderRadius: "20px",
-            backgroundPosition: "center 20%",
-            backgroundSize: "cover",
-            backgroundRepeat: "no-repeat",
             display: "flex",
             alignItems: "center",
             justifyContent: "flex-start",
             overflow: "hidden",
             position: "relative",
+            bgcolor: "#0D3B46",
           }}
         >
+          <OptimizedImage
+            src={bgImg}
+            fallbackSrc={heroImage}
+            alt={currentService?.title || "Service Hero"}
+            fill
+            priority
+            sizes="(max-width: 1200px) 100vw, 1200px"
+            skeletonBg="rgba(255, 255, 255, 0.08)"
+            containerSx={{ position: "absolute", inset: 0, zIndex: 0 }}
+            style={{ objectFit: "cover", objectPosition: "center 20%" }}
+          />
           <Box
             sx={{
+              position: "relative",
+              zIndex: 1,
               height: "100%",
               width: "100%",
               display: "flex",
               alignItems: "center",
               justifyContent: "flex-start",
-              paddingLeft: { xs: "24px", md: "60px" },
+              px: { xs: "20px", sm: "32px", md: "60px" },
               background: "rgba(0, 0, 0, 0.35)",
             }}
           >
@@ -102,13 +113,13 @@ const ServicesDetailsHeroSection = ({ apiData, pageData, slug: propSlug }: Servi
               <Box
                 sx={{
                   backgroundColor: COLORS.PRIMARY_BLUE,
-                  padding: "12px 24px",
+                  padding: { xs: "8px 18px", md: "12px 24px" },
                   borderRadius: "999px",
                   display: "inline-flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  height: "56px",
-                  marginBottom: "24px",
+                  height: { xs: "auto", md: "56px" },
+                  marginBottom: { xs: "16px", md: "24px" },
                 }}
               >
                 <Typography
@@ -116,7 +127,7 @@ const ServicesDetailsHeroSection = ({ apiData, pageData, slug: propSlug }: Servi
                     color: COLORS.WHITE,
                     fontFamily: adelle.style.fontFamily,
                     textAlign: "center",
-                    fontSize: 18,
+                    fontSize: { xs: 13, sm: 15, md: 18 },
                     fontWeight: 400,
                     lineHeight: "24px",
                     letterSpacing: "-0.54px",
@@ -130,7 +141,7 @@ const ServicesDetailsHeroSection = ({ apiData, pageData, slug: propSlug }: Servi
                 sx={{
                   color: COLORS.WHITE,
                   fontFamily: tradeGothic.style.fontFamily,
-                  fontSize: { xs: 36, md: 48 },
+                  fontSize: { xs: 28, sm: 34, md: 48 },
                   fontWeight: 700,
                   lineHeight: 1.2,
                   letterSpacing: "-0.02em",

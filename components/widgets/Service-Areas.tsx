@@ -89,7 +89,7 @@ const ServiceAreas = ({ data, limit }: ServiceAreasProps) => {
                 style={{ textDecoration: "none", color: "inherit" }}
               >
                 <ServiceAreaCard
-                  img={val.imageDownloadUrl}
+                  img={val.imageDownloadUrl || val.img || val.imageUrl}
                   title={val.title}
                   description={val.description}
                   serialNumber={val.serialNumber}

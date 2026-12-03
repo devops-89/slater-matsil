@@ -1,12 +1,12 @@
 "use client";
 import HeadingStar from "@/components/widgets/Heading-star";
+import OptimizedImage from "@/components/widgets/common/OptimizedImage";
 import AboutImage from "@/public/images/home/aboutUs.webp";
 import { usePageData } from "@/store/usePageData";
 import { COLORS } from "@/utils/enum";
 import { adelle, inter, tradeGothic } from "@/utils/fonts";
 import ArrowRightAltIcon from "@mui/icons-material/ArrowRightAlt";
 import { Box, Button, Container, Grid, Typography } from "@mui/material";
-import Image from "next/image";
 import Link from "next/link";
 //about section
 const AboutSection = () => {
@@ -41,8 +41,9 @@ const AboutSection = () => {
                 "Fluent in technology. Proven in law."}
             </Typography>
             <Box sx={{ position: "relative", width: "100%", aspectRatio: "4/3" }}>
-              <Image
+              <OptimizedImage
                 src={details?.homepage?.aboutSection?.imageDownloadUrl || details?.homepage?.aboutSection?.image || AboutImage}
+                fallbackSrc={AboutImage}
                 alt="Team working together"
                 fill
                 sizes="(max-width: 768px) 90vw, (max-width: 1200px) 100vw, 50vw"

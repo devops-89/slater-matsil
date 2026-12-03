@@ -2,8 +2,8 @@
 import { useState, useEffect } from "react";
 import { usePageData } from "@/store/usePageData";
 import { COLORS } from "@/utils/enum";
-import { Box, IconButton, useMediaQuery, useTheme, CircularProgress } from "@mui/material";
-import Image from "next/image";
+import OptimizedImage from "@/components/widgets/common/OptimizedImage";
+import { Box, IconButton, useMediaQuery, useTheme, Skeleton } from "@mui/material";
 import { IoArrowBack, IoArrowForward } from "react-icons/io5";
 import { Autoplay, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -47,12 +47,23 @@ const ImageCarousel = () => {
           height: { xs: "350px", md: "500px" },
           boxSizing: "content-box",
           py: { xs: 4, md: 10 },
+          px: { xs: 2, md: 6 },
           display: "flex",
           justifyContent: "center",
-          alignItems: "center"
+          alignItems: "center",
         }}
       >
-        <CircularProgress sx={{ color: COLORS.PRIMARY_BLUE }} />
+        <Skeleton
+          variant="rounded"
+          animation="wave"
+          sx={{
+            width: "100%",
+            maxWidth: "900px",
+            height: "100%",
+            borderRadius: { xs: "25px", md: "50px" },
+            bgcolor: "rgba(13, 95, 110, 0.08)",
+          }}
+        />
       </Box>
     );
   }
@@ -150,7 +161,7 @@ const ImageCarousel = () => {
                 },
               }}
             >
-              <Image
+              <OptimizedImage
                 src={item.src}
                 alt={`Slide ${i + 1}`}
                 fill

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import CareerLayout from "@/components/layouts/career-layout";
 import StoreInitializer from "@/components/providers/StoreInitializer";
+import { getBackendOrigin } from "@/utils/serverBackend";
 
 export const dynamic = "force-dynamic";
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 
 async function getCareersData() {
   try {
-    const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
+    const backendUrl = getBackendOrigin();
     const res = await fetch(`${backendUrl}/api/pages/9`, { cache: "no-store" }).catch(() => null);
     const data = res ? await res.json().catch(() => null) : null;
     return { data9: data?.data?.data || data?.data };

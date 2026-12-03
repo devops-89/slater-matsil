@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from "next/image";
 import { Box, Button, Card, IconButton, Stack, TextField, Typography, CircularProgress } from "@mui/material";
 import { Delete, Upload } from "@mui/icons-material";
 import { COLORS } from "@/utils/enum";
@@ -66,9 +67,8 @@ export const WhoWeServeEditor = ({ data, onChange }: { data: any, onChange: (new
               </Button>
             </Box>
             {(data.leftSection?.imageDownloadUrl || data.leftSection?.heroImage) ? (
-              <Box sx={{ mt: 2, position: "relative", width: "100%", borderRadius: 1, overflow: "hidden", border: "1px solid #ddd" }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={data.leftSection?.imageDownloadUrl || data.leftSection?.heroImage} alt="preview" style={{ width: "100%", maxHeight: "150px", objectFit: "cover" }} />
+              <Box sx={{ mt: 2, position: "relative", width: "100%", height: 150, borderRadius: 1, overflow: "hidden", border: "1px solid #ddd" }}>
+                <Image src={data.leftSection?.imageDownloadUrl || data.leftSection?.heroImage} alt="preview" fill style={{ objectFit: "cover" }} />
                 <IconButton
                   size="small"
                   color="error"

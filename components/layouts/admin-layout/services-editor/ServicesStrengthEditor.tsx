@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { Box, Button, Stack, TextField, Typography, Card, Grid, IconButton, CircularProgress } from "@mui/material";
 import { Delete, Upload } from "@mui/icons-material";
 import { COLORS } from "@/utils/enum";
@@ -68,8 +69,7 @@ export const ServicesStrengthEditor = ({ data, onChange, onDeleteMedia }: { data
             </Box>
             {(card.imageDownloadUrl || card.img || card.imageUrl) && (
               <Box sx={{ mt: 1, position: "relative", width: 64, height: 64, borderRadius: 1, overflow: "hidden", border: "1px solid #ddd" }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={card.imageDownloadUrl || (typeof card.img === 'string' ? card.img : card.img?.src) || (typeof card.imageUrl === 'string' ? card.imageUrl : card.imageUrl?.src)} alt={`card ${idx}`} style={{ width: "100%", height: "100%", objectFit: "contain", backgroundColor: "#f9f9f9" }} />
+                <Image src={card.imageDownloadUrl || (typeof card.img === 'string' ? card.img : card.img?.src) || (typeof card.imageUrl === 'string' ? card.imageUrl : card.imageUrl?.src) || ""} alt={`card ${idx}`} fill style={{ objectFit: "contain", backgroundColor: "#f9f9f9" }} />
                 <IconButton
                   size="small"
                   color="error"

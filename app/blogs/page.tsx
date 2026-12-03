@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import BlogLayout from "@/components/layouts/blog-layout/Index";
 import React from "react";
 import StoreInitializer from "@/components/providers/StoreInitializer";
+import { getBackendOrigin } from "@/utils/serverBackend";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 
 async function getBlogsData() {
   try {
-    const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
+    const backendUrl = getBackendOrigin();
     const res = await fetch(`${backendUrl}/api/pages/8`, { cache: "no-store" }).catch(() => null);
     const data = res ? await res.json().catch(() => null) : null;
     return { data8: data?.data?.data || data?.data };

@@ -300,97 +300,112 @@ const QuickLinksDetails = ({ slug: propSlug, pageData }: QuickLinksDetailsProps)
       </Container>
 
       {/* Navigation Buttons */}
-      <Container maxWidth="lg" sx={{ mb: 6 }}>
-        <Stack
-          direction="row"
-          justifyContent="space-between"
-          alignItems="center"
-          sx={{
-            py: 4,
-            borderTop: `1px solid ${COLORS.PRIMARY_BLUE}20`,
-            borderBottom: `1px solid ${COLORS.PRIMARY_BLUE}20`,
-          }}
-        >
-          <Box sx={{ minWidth: "200px" }}>
-            {navigation.prev && (
-              <Link
-                href={`/services/${navigation.prev.slug}#service-details`}
-                scroll={false}
-                onClick={handleNavClick}
-                style={{ textDecoration: "none" }}
-              >
-                <Stack direction="column" spacing={0.5}>
-                  <Typography
-                    sx={{
-                      color: COLORS.PRIMARY_BLUE,
-                      fontSize: 14,
-                      fontFamily: tradeGothic.style.fontFamily,
-                      fontWeight: 600,
-                      textTransform: "uppercase",
-                      letterSpacing: 1,
-                      opacity: 0.7,
-                    }}
+      {(navigation.prev || navigation.next) && (
+        <Container maxWidth="lg" sx={{ mb: 6 }}>
+          <Stack
+            direction={{ xs: "column", sm: "row" }}
+            justifyContent="space-between"
+            alignItems={{ xs: "stretch", sm: "center" }}
+            spacing={{ xs: 3, sm: 2 }}
+            sx={{
+              py: { xs: 3, sm: 4 },
+              borderTop: `1px solid ${COLORS.PRIMARY_BLUE}20`,
+              borderBottom: `1px solid ${COLORS.PRIMARY_BLUE}20`,
+            }}
+          >
+            <Box sx={{ minWidth: { xs: 0, sm: "200px" }, flex: 1 }}>
+              {navigation.prev && (
+                <Link
+                  href={`/services/${navigation.prev.slug}#service-details`}
+                  scroll={false}
+                  onClick={handleNavClick}
+                  style={{ textDecoration: "none", display: "block" }}
+                >
+                  <Stack direction="column" spacing={0.5}>
+                    <Typography
+                      sx={{
+                        color: COLORS.PRIMARY_BLUE,
+                        fontSize: { xs: 12, sm: 14 },
+                        fontFamily: tradeGothic.style.fontFamily,
+                        fontWeight: 600,
+                        textTransform: "uppercase",
+                        letterSpacing: 1,
+                        opacity: 0.7,
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      ← Previous Service
+                    </Typography>
+                    <Typography
+                      sx={{
+                        color: COLORS.PRIMARY_BLUE,
+                        fontSize: { xs: 16, sm: 18 },
+                        fontFamily: adelle.style.fontFamily,
+                        fontWeight: 700,
+                        "&:hover": { color: COLORS.PRIMARY_GREEN },
+                        transition: "color 0.3s ease",
+                        textTransform: "uppercase",
+                      }}
+                    >
+                      {navigation.prev.title}
+                    </Typography>
+                  </Stack>
+                </Link>
+              )}
+            </Box>
+            <Box
+              sx={{
+                minWidth: { xs: 0, sm: "200px" },
+                flex: 1,
+                textAlign: { xs: "left", sm: "right" },
+              }}
+            >
+              {navigation.next && (
+                <Link
+                  href={`/services/${navigation.next.slug}#service-details`}
+                  scroll={false}
+                  onClick={handleNavClick}
+                  style={{ textDecoration: "none", display: "block" }}
+                >
+                  <Stack
+                    direction="column"
+                    spacing={0.5}
+                    alignItems={{ xs: "flex-start", sm: "flex-end" }}
                   >
-                    ← Previous Service
-                  </Typography>
-                  <Typography
-                    sx={{
-                      color: COLORS.PRIMARY_BLUE,
-                      fontSize: 18,
-                      fontFamily: adelle.style.fontFamily,
-                      fontWeight: 700,
-                      "&:hover": { color: COLORS.PRIMARY_GREEN },
-                      transition: "color 0.3s ease",
-                      textTransform: "uppercase",
-                    }}
-                  >
-                    {navigation.prev.title}
-                  </Typography>
-                </Stack>
-              </Link>
-            )}
-          </Box>
-          <Box sx={{ minWidth: "200px", textAlign: "right" }}>
-            {navigation.next && (
-              <Link
-                href={`/services/${navigation.next.slug}#service-details`}
-                scroll={false}
-                onClick={handleNavClick}
-                style={{ textDecoration: "none" }}
-              >
-                <Stack direction="column" spacing={0.5} alignItems="flex-end">
-                  <Typography
-                    sx={{
-                      color: COLORS.PRIMARY_BLUE,
-                      fontSize: 14,
-                      fontFamily: tradeGothic.style.fontFamily,
-                      fontWeight: 600,
-                      textTransform: "uppercase",
-                      letterSpacing: 1,
-                      opacity: 0.7,
-                    }}
-                  >
-                    Next Service →
-                  </Typography>
-                  <Typography
-                    sx={{
-                      color: COLORS.PRIMARY_BLUE,
-                      fontSize: 18,
-                      fontFamily: adelle.style.fontFamily,
-                      fontWeight: 700,
-                      "&:hover": { color: COLORS.PRIMARY_GREEN },
-                      transition: "color 0.3s ease",
-                      textTransform: "uppercase",
-                    }}
-                  >
-                    {navigation.next.title}
-                  </Typography>
-                </Stack>
-              </Link>
-            )}
-          </Box>
-        </Stack>
-      </Container>
+                    <Typography
+                      sx={{
+                        color: COLORS.PRIMARY_BLUE,
+                        fontSize: { xs: 12, sm: 14 },
+                        fontFamily: tradeGothic.style.fontFamily,
+                        fontWeight: 600,
+                        textTransform: "uppercase",
+                        letterSpacing: 1,
+                        opacity: 0.7,
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      Next Service →
+                    </Typography>
+                    <Typography
+                      sx={{
+                        color: COLORS.PRIMARY_BLUE,
+                        fontSize: { xs: 16, sm: 18 },
+                        fontFamily: adelle.style.fontFamily,
+                        fontWeight: 700,
+                        "&:hover": { color: COLORS.PRIMARY_GREEN },
+                        transition: "color 0.3s ease",
+                        textTransform: "uppercase",
+                      }}
+                    >
+                      {navigation.next.title}
+                    </Typography>
+                  </Stack>
+                </Link>
+              )}
+            </Box>
+          </Stack>
+        </Container>
+      )}
 
       <Box
         sx={{

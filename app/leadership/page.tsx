@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ClientPage from "./ClientPage";
 import StoreInitializer from "@/components/providers/StoreInitializer";
+import { getBackendOrigin } from "@/utils/serverBackend";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 
 async function getLeadershipData() {
   try {
-    const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
+    const backendUrl = getBackendOrigin();
     const res = await fetch(`${backendUrl}/api/pages/6`, { cache: "no-store" }).catch(() => null);
     const data = res ? await res.json().catch(() => null) : null;
     return { data6: data?.data?.data || data?.data };

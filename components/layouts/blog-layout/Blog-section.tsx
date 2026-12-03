@@ -8,12 +8,12 @@ import {
   Box,
   Card,
   CardContent,
-  CardMedia,
   Container,
   Grid,
   Stack,
   Typography,
 } from "@mui/material";
+import OptimizedImage from "@/components/widgets/common/OptimizedImage";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
@@ -223,23 +223,26 @@ const BlogSection = () => {
                   >
                     <Box
                       sx={{
+                        position: "relative",
                         overflow: "hidden",
                         height: 240,
                         backgroundColor: "#0D5F6E",
+                        "&:hover .blog-card-img": { transform: "scale(1.1)" },
                       }}
                     >
                       {webinar.cardImageDownloadUrl || webinar.cardImageUrl ? (
-                        <CardMedia
-                          component="img"
-                          image={
+                        <OptimizedImage
+                          className="blog-card-img"
+                          src={
                             webinar.cardImageDownloadUrl || webinar.cardImageUrl
                           }
-                          alt={webinar.title}
-                          sx={{
-                            height: "100%",
+                          alt={webinar.title || "Blog image"}
+                          fill
+                          sizes="(max-width: 900px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                          skeletonBg="rgba(255, 255, 255, 0.12)"
+                          style={{
                             objectFit: "cover",
                             transition: "transform 0.5s ease",
-                            "&:hover": { transform: "scale(1.1)" },
                           }}
                         />
                       ) : (

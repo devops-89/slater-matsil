@@ -4,7 +4,7 @@ import { COLORS } from "@/utils/enum";
 import { adelle, tradeGothic } from "@/utils/fonts";
 import { Circle } from "@mui/icons-material";
 import { Box, Button, Container, Grid, Stack, Typography } from "@mui/material";
-import Image from "next/image";
+import OptimizedImage from "@/components/widgets/common/OptimizedImage";
 import { getUpdatedDetails } from "@/utils/storeUpdater";
 const HeroSection = ({ apiData }: { apiData?: any }) => {
   const { details: storeDetails } = usePageData();
@@ -60,12 +60,12 @@ const HeroSection = ({ apiData }: { apiData?: any }) => {
             <Grid size={{ lg: 6, xs: 12 }}>
               {details?.contactPage?.hero_section_data?.img && (
                 <Box sx={{ width: "100%", aspectRatio: "4/3", position: "relative" }}>
-                  <Image
+                  <OptimizedImage
                     src={details?.contactPage?.hero_section_data?.img}
                     alt="Contact Hero Image"
                     fill
                     priority
-                    
+                    sizes="(max-width: 900px) 100vw, 50vw"
                     style={{ objectFit: "cover", borderRadius: 20 }}
                   />
                 </Box>

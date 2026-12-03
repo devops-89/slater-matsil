@@ -32,6 +32,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://slater-bucket.s3.ap-south-1.amazonaws.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://slater-bucket.s3.ap-south-1.amazonaws.com" />
+        <link rel="preconnect" href="https://slatermatsil-assets.s3.amazonaws.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://slatermatsil-assets.s3.amazonaws.com" />
+      </head>
       <body suppressHydrationWarning className={`${adelle.className} ${tradeGothic.className} ${inter.className} ${georgia.className}`}>
         <ThemeRegistry>
           <ClientLayout>{children}</ClientLayout>

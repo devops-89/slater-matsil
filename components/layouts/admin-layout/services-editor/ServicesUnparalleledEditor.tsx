@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 import { Box, Button, Stack, TextField, Typography, Card, Grid, IconButton } from "@mui/material";
 import { COLORS } from "@/utils/enum";
 import { adelle, tradeGothic } from "@/utils/fonts";
@@ -53,8 +54,7 @@ export const ServicesUnparalleledEditor = ({ data, onChange, onDeleteMedia }: { 
         </Box>
         {(data?.imageDownloadUrl || data?.img || data?.imageUrl) && (
           <Box sx={{ mt: 2, position: "relative", width: 96, height: 96, borderRadius: 1, overflow: "hidden", border: "1px solid #ddd" }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={data?.imageDownloadUrl || (typeof data.img === 'string' ? data.img : data.img?.src) || (typeof data.imageUrl === 'string' ? data.imageUrl : data.imageUrl?.src)} alt="preview" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            <Image src={data?.imageDownloadUrl || (typeof data.img === 'string' ? data.img : data.img?.src) || (typeof data.imageUrl === 'string' ? data.imageUrl : data.imageUrl?.src) || ""} alt="preview" fill style={{ objectFit: "cover" }} />
             <IconButton
               size="small"
               color="error"

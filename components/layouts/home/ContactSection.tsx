@@ -1,9 +1,6 @@
-import star from "@/common/heading-star.png";
+import OptimizedImage from "@/components/widgets/common/OptimizedImage";
 import contactImage from "@/home/contact_table.webp";
-import { COLORS } from "@/utils/enum";
-import { tradeGothic } from "@/utils/fonts";
-import { Box, Container, Grid, Stack, Typography } from "@mui/material";
-import Image from "next/image";
+import { Box, Container, Grid } from "@mui/material";
 import ContactForm from "./components/Contact-Form";
 const ContactSection = () => {
   return (
@@ -26,21 +23,10 @@ const ContactSection = () => {
             </Typography> */}
 
             <Box sx={{ mt: 3, position: "relative" }}>
-              {/* <Image
+              <OptimizedImage
                 src={contactImage}
-                alt=""
-                style={{
-                  width: "100%",
-                  height: "400px",
-                  borderRadius: "20px",
-                  objectFit: "contain",
-                  backgroundColor: "#f9f9f9",
-                }}
-              /> */}
-
-              <Image
-                src={contactImage}
-                alt=""
+                alt="Slater Matsil office"
+                sizes="(max-width: 900px) 100vw, 50vw"
                 style={{
                   width: "100%",
                   height: "auto",

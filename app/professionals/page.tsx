@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ProfessionalsLayout from "@/components/layouts/professionals-layout/Index";
 import StoreInitializer from "@/components/providers/StoreInitializer";
+import { getBackendOrigin } from "@/utils/serverBackend";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 
 async function getProfessionalsData() {
   try {
-    const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
+    const backendUrl = getBackendOrigin();
 
     const pageRes = await fetch(`${backendUrl}/api/pages/5`, {
       cache: "no-store",

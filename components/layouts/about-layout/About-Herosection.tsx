@@ -1,20 +1,16 @@
 "use client";
-import React, { useState } from "react";
+import React from "react";
 import HeadingStar from "@/components/widgets/Heading-star";
+import OptimizedVideo from "@/components/widgets/common/OptimizedVideo";
 import { usePageData } from "@/store/usePageData";
 import { COLORS } from "@/utils/enum";
 import { adelle, tradeGothic } from "@/utils/fonts";
-import { Box, Container, Grid, Typography, useMediaQuery } from "@mui/material";
-import ReactPlayer from "react-player";
+import { Box, Container, Grid, Typography } from "@mui/material";
 import { getUpdatedDetails } from "@/utils/storeUpdater";
 
 const AboutHerosection = ({ apiData }: { apiData?: any }) => {
   const { details: storeDetails } = usePageData();
   const details = apiData ? getUpdatedDetails("about", apiData) : storeDetails;
-
-  const [apiVideoReady, setApiVideoReady] = useState(false);
-
-  const phone = useMediaQuery("(max-width:600px)");
 
   const apiVideoUrl = details?.aboutPage?.heroSection?.videoDownloadUrl;
   const fallbackVideoUrl =
@@ -69,40 +65,12 @@ const AboutHerosection = ({ apiData }: { apiData?: any }) => {
         </Box> */}
         <Grid container sx={{ mt: 14, mx: { lg: 12, xs: 0 } }}>
           <Grid size={12}>
-            {apiVideoUrl ? (
-              <>
-                {/* Hidden player to trigger ready state for API video */}
-                <div style={{ display: "none" }}>
-                  <ReactPlayer
-                    src={apiVideoUrl}
-                    autoPlay={false}
-                    muted={true}
-                    onReady={() => setApiVideoReady(true)}
-                  />
-                </div>
-                <ReactPlayer
-                  src={apiVideoReady ? apiVideoUrl : fallbackVideoUrl}
-                  width="100%"
-                  height="100%"
-                  autoPlay={true}
-                  muted={true}
-                  loop={true}
-                  playsInline={true}
-                  style={{ borderRadius: 10 }}
-                />
-              </>
-            ) : (
-              <ReactPlayer
-                src={fallbackVideoUrl}
-                width="100%"
-                height="100%"
-                autoPlay={true}
-                muted={true}
-                loop={true}
-                playsInline={true}
-                style={{ borderRadius: 10 }}
-              />
-            )}
+            <OptimizedVideo
+              src={apiVideoUrl}
+              fallbackSrc={fallbackVideoUrl}
+              aspectRatio="16 / 9"
+              borderRadius="10px"
+            />
           </Grid>
         </Grid>
       </Container>

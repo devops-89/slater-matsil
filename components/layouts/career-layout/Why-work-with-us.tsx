@@ -3,8 +3,8 @@ import { COLORS } from "@/utils/enum";
 import { tradeGothic } from "@/utils/fonts";
 import { Box, Container, Grid, Stack, Typography } from "@mui/material";
 import React from "react";
+import OptimizedImage from "@/components/widgets/common/OptimizedImage";
 import work from "@/career/work-with-us.jpg";
-import Image from "next/image";
 import WorkList from "./components/Work-list";
 import { usePageData } from "@/store/usePageData";
 const WhyWorkWithus = () => {
@@ -89,12 +89,13 @@ const WhyWorkWithus = () => {
               }}
             >
               {data?.section_img && (
-                <Image
+                <OptimizedImage
                   src={typeof data.section_img === 'string' ? data.section_img : data.section_img}
-                  alt=""
+                  fallbackSrc={work}
+                  alt="Why work with us"
                   fill
                   priority={true}
-                  unoptimized={true}
+                  sizes="(max-width: 900px) 100vw, 50vw"
                   style={{ objectFit: "cover", objectPosition: "top center" }}
                 />
               )}

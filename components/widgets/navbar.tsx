@@ -343,11 +343,11 @@ const Navbar = () => {
                         }}
                         {...rest}
                       >
-                        <img
+                        <Image
                           src={option.flagUrl}
                           alt=""
-                          width="20"
-                          height="15"
+                          width={20}
+                          height={15}
                           style={{ marginRight: "8px" }}
                         />
                         {option.label}
@@ -371,11 +371,11 @@ const Navbar = () => {
                           ...params.InputProps,
                           startAdornment: (
                             <>
-                              <img
+                              <Image
                                 src={selected.flagUrl}
                                 alt=""
-                                width="20"
-                                height="15"
+                                width={20}
+                                height={15}
                                 style={{
                                   marginLeft: "8px",
                                   marginRight: "4px",

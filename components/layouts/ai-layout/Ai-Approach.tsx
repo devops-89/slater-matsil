@@ -5,9 +5,9 @@ import { usePageData } from "@/store/usePageData";
 import { COLORS } from "@/utils/enum";
 import { adelle, tradeGothic } from "@/utils/fonts";
 import { getValidImageUrl } from "@/utils/mappers/commonMapper";
+import OptimizedImage from "@/components/widgets/common/OptimizedImage";
 import { Box, Container, Grid, Typography } from "@mui/material";
 import { Balance, LockOutlined, SchoolOutlined, Verified } from "@mui/icons-material";
-import Image from "next/image";
 import React from "react";
 
 const APPROACH_ICONS = [
@@ -163,7 +163,7 @@ const AiApproach = () => {
               }}
             >
               {imageSrc && (
-                <Image
+                <OptimizedImage
                   src={imageSrc}
                   alt="Slater Matsil Practitioners & AI"
                   fill

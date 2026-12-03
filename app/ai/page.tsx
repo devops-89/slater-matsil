@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import AiLayout from "@/components/layouts/ai-layout";
 import StoreInitializer from "@/components/providers/StoreInitializer";
+import { getBackendOrigin } from "@/utils/serverBackend";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +13,8 @@ export const metadata: Metadata = {
 
 async function getAiData() {
   try {
-    const res = await fetch("http://3.92.74.11/api/pages/15", { cache: "no-store" }).catch(() => null);
+    const backendUrl = getBackendOrigin();
+    const res = await fetch(`${backendUrl}/api/pages/15`, { cache: "no-store" }).catch(() => null);
     const data = res ? await res.json().catch(() => null) : null;
     return { dataAi: data?.data?.data || data?.data };
   } catch (error) {

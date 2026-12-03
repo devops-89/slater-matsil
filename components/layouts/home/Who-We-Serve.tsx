@@ -17,6 +17,7 @@ import {
   Typography,
 } from "@mui/material";
 import Image from "next/image";
+import OptimizedImage from "@/components/widgets/common/OptimizedImage";
 import Link from "next/link";
 import contactUs from "@/public/images/home/contact.webp";
 
@@ -28,17 +29,27 @@ const Whoweserve = () => {
         <Grid size={{ lg: 6, xs: 12 }} data-aos="fade-up" suppressHydrationWarning>
           <Box
             sx={{
-              backgroundImage: `url(${details?.homepage?.who_we_serve?.leftSection?.imageDownloadUrl || details?.homepage?.who_we_serve?.leftSection?.heroImage || contactUs.src})`,
+              position: "relative",
               height: { lg: "80vh", xs: "50vh" },
-              backgroundPosition: "center",
-              backgroundSize: "cover",
+              overflow: "hidden",
               display: "flex",
               alignItems: "end",
               justifyContent: "flex-end",
             }}
           >
+            <OptimizedImage
+              src={details?.homepage?.who_we_serve?.leftSection?.imageDownloadUrl || details?.homepage?.who_we_serve?.leftSection?.heroImage || contactUs}
+              fallbackSrc={contactUs}
+              alt="Who we serve"
+              fill
+              sizes="(max-width: 1200px) 100vw, 50vw"
+              containerSx={{ position: "absolute", inset: 0, zIndex: 0 }}
+              style={{ objectFit: "cover", objectPosition: "center" }}
+            />
             <Box
               sx={{
+                position: "relative",
+                zIndex: 2,
                 backgroundColor: "rgba(236, 248, 248, 0.20)",
                 backdropFilter: "blur(350px)",
                 width: { lg: 280, xs: 200 },

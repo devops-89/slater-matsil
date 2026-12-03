@@ -1,5 +1,6 @@
 import AboutImage from "@/public/images/home/aboutUs.webp";
 import React from 'react';
+import Image from "next/image";
 import { Box, Button, Divider, IconButton, Stack, TextField, Typography, CircularProgress } from "@mui/material";
 import { Delete, Upload } from "@mui/icons-material";
 import { COLORS } from "@/utils/enum";
@@ -82,8 +83,7 @@ export const AboutEditor = ({ data, onChange }: { data: any, onChange: (newData:
         </Box>
         <Box sx={{ mt: 2, position: "relative", width: "100%", borderRadius: 1, overflow: "hidden", border: "1px solid #ddd" }}>
           {(data.imageDownloadUrl || data.image) ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={data.imageDownloadUrl || data.image} alt="preview" style={{ width: "100%", height: "auto", objectFit: "cover" }} />
+            <Image src={data.imageDownloadUrl || data.image} alt="preview" width={400} height={250} style={{ width: "100%", height: "auto", objectFit: "cover", display: "block" }} />
           ) : null}
           <IconButton
             size="small"

@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { Box, Stack, TextField, Typography, Divider, Button, IconButton } from "@mui/material";
 import { Delete, Upload } from "@mui/icons-material";
 import { COLORS } from "@/utils/enum";
@@ -116,7 +117,7 @@ export function CareersHeroEditor({ data, onChange, onDeleteMedia }: any) {
               const srcUrl = img?.imageDownloadUrl || img?.imgUrl || img?.img || (typeof img === 'string' ? img : img.src);
               return (
                 <Box key={i} sx={{ position: 'relative', width: 80, height: 80, borderRadius: 1, overflow: 'hidden', border: '1px solid #ddd' }}>
-                  <img src={srcUrl} alt={`Carousel ${i}`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  {srcUrl && <Image src={srcUrl} alt={`Carousel ${i}`} fill style={{ objectFit: 'cover' }} />}
                   <IconButton 
                     size="small" 
                     color="error" 

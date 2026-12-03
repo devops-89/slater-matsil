@@ -5,8 +5,8 @@ import { COLORS } from "@/utils/enum";
 import { adelle, tradeGothic } from "@/utils/fonts";
 import { getValidImageUrl } from "@/utils/mappers/commonMapper";
 import { getUpdatedDetails } from "@/utils/storeUpdater";
+import OptimizedImage from "@/components/widgets/common/OptimizedImage";
 import { Box, Container, Grid, Typography } from "@mui/material";
-import Image from "next/image";
 
 const HeroServicesSection = ({ apiData }: { apiData?: any }) => {
   const { details: storeDetails } = usePageData();
@@ -62,14 +62,14 @@ const HeroServicesSection = ({ apiData }: { apiData?: any }) => {
           </Grid>
           <Grid size={{ lg: 6, xs: 12 }}>
             {service_heroSection_data?.img && (
-              <Image
+              <OptimizedImage
                 src={getValidImageUrl(service_heroSection_data?.img)}
-                alt=""
+                alt="Services hero"
                 width={800}
                 height={600}
+                sizes="(max-width: 900px) 100vw, 50vw"
                 priority
-                
-                style={{ width: "100%", height: "auto", margin: "auto" }}
+                style={{ width: "100%", height: "auto", margin: "auto", borderRadius: "16px" }}
               />
             )}
           </Grid>

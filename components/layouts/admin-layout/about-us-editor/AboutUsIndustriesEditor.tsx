@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Image from "next/image";
 import {
   Box,
   Button,
@@ -272,12 +273,11 @@ export const AboutUsIndustriesEditor = ({ data = {}, onChange, onDeleteMedia }: 
                           backgroundColor: "#000",
                         }}
                       >
-                        <img
+                        <Image
                           src={previewImg}
                           alt={card.title || "Card Preview"}
+                          fill
                           style={{
-                            width: "100%",
-                            height: "100%",
                             objectFit: "cover",
                           }}
                         />

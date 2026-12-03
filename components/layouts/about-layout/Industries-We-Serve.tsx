@@ -16,6 +16,7 @@ import {
   Typography,
 } from "@mui/material";
 import Link from "next/link";
+import OptimizedImage from "@/components/widgets/common/OptimizedImage";
 import React from "react";
 
 const IndustriesWeServe = () => {
@@ -138,15 +139,12 @@ const IndustriesWeServe = () => {
                   <Link href={val.href || "#"} style={{ textDecoration: "none", display: "block" }}>
                     <Box
                       sx={{
-                        backgroundImage: `url(${bgUrl})`,
                         height: "400px",
-                        backgroundPosition: "center",
-                        backgroundSize: "cover",
-                        backgroundRepeat: "no-repeat",
                         width: { lg: 350, xs: "100%" },
                         borderRadius: 4,
                         position: "relative",
                         overflow: "hidden",
+                        bgcolor: "#0D3B46",
                         transition: "all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1)",
                         cursor: "pointer",
                         border: "1px solid transparent",
@@ -170,9 +168,22 @@ const IndustriesWeServe = () => {
                         },
                       }}
                     >
+                      {bgUrl && (
+                        <OptimizedImage
+                          src={bgUrl}
+                          alt={val.title || "Industry"}
+                          fill
+                          sizes="(max-width: 900px) 100vw, 350px"
+                          skeletonBg="rgba(255, 255, 255, 0.08)"
+                          containerSx={{ position: "absolute", inset: 0, zIndex: 0 }}
+                          style={{ objectFit: "cover", objectPosition: "center" }}
+                        />
+                      )}
                       <Box
                         className="overlay-box"
                         sx={{
+                          position: "relative",
+                          zIndex: 1,
                           display: "flex",
                           alignItems: "flex-end",
                           justifyContent: "space-between",

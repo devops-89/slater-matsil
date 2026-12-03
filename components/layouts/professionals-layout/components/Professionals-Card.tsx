@@ -2,8 +2,8 @@ import { COLORS } from "@/utils/enum";
 import { tradeGothic } from "@/utils/fonts";
 import { PROFESSIONALS_CARD_PROPS } from "@/utils/types";
 import { generateProfessionalSlug } from "@/utils/generateSlug";
+import OptimizedImage from "@/components/widgets/common/OptimizedImage";
 import { Box, Typography } from "@mui/material";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
@@ -79,7 +79,7 @@ const ProfessionalsCard = ({
             }}
           >
             {img ? (
-              <Image
+              <OptimizedImage
                 className="profile-image"
                 src={img}
                 alt={name || ""}

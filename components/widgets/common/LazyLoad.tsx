@@ -2,7 +2,7 @@
 
 import React, { ReactNode } from "react";
 import { useInView } from "react-intersection-observer";
-import { Box } from "@mui/material";
+import { Box, Skeleton } from "@mui/material";
 
 interface LazyLoadProps {
   children: ReactNode;
@@ -20,9 +20,8 @@ const LazyLoad: React.FC<LazyLoadProps> = ({
   const { ref, inView, entry } = useInView({
     threshold: 0,
     triggerOnce,
-    // Using 0px margin ensures it strictly waits for the user to scroll before loading, 
-    // freeing up the main thread on initial load to prevent black screen & blocked LCP.
-    rootMargin: "0px 0px 0px 0px", 
+    // Preload sections 600px before entering viewport so chunks & images are ready with no empty gap.
+    rootMargin: "600px 0px",
   });
 
   React.useEffect(() => {
@@ -52,7 +51,20 @@ const LazyLoad: React.FC<LazyLoadProps> = ({
 
   return (
     <Box ref={ref} sx={{ minHeight, width: "100%" }}>
-      {inView ? children : null}
+      {inView ? (
+        children
+      ) : (
+        <Skeleton
+          variant="rectangular"
+          animation="wave"
+          sx={{
+            width: "100%",
+            height: minHeight,
+            borderRadius: 2,
+            bgcolor: "rgba(13, 95, 110, 0.05)",
+          }}
+        />
+      )}
     </Box>
   );
 };

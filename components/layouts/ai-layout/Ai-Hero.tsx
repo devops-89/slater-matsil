@@ -6,8 +6,8 @@ import { COLORS } from "@/utils/enum";
 import { adelle, tradeGothic } from "@/utils/fonts";
 import { getValidImageUrl } from "@/utils/mappers/commonMapper";
 import { getUpdatedDetails } from "@/utils/storeUpdater";
+import OptimizedImage from "@/components/widgets/common/OptimizedImage";
 import { Box, Button, Container, Grid, Typography, useMediaQuery } from "@mui/material";
-import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
@@ -156,7 +156,7 @@ const AiHero = ({ apiData }: { apiData?: any }) => {
               }}
             >
               {imageSrc && (
-                <Image
+                <OptimizedImage
                   src={imageSrc}
                   alt="Slater Matsil AI Patent Practice"
                   fill

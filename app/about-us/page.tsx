@@ -1,5 +1,6 @@
 import AboutLayout from "@/components/layouts/about-layout";
 import StoreInitializer from "@/components/providers/StoreInitializer";
+import { getBackendOrigin } from "@/utils/serverBackend";
 import type { Metadata } from "next";
 export const dynamic = "force-dynamic";
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 
 async function getAboutData() {
   try {
-    const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
+    const backendUrl = getBackendOrigin();
 
     const res = await fetch(`${backendUrl}/api/pages/2`, {
       cache: "no-store",

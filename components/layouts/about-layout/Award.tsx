@@ -1,8 +1,8 @@
 "use client";
 
 import { usePageData } from "@/store/usePageData";
+import OptimizedImage from "@/components/widgets/common/OptimizedImage";
 import { Box, CircularProgress, Container, Grid, Typography } from "@mui/material";
-import Image from "next/image";
 import { useRef } from "react";
 import { Public } from "@mui/icons-material";
 
@@ -135,14 +135,14 @@ const Award = () => {
                       }}
                     >
                       {val?.imageDownloadUrl || val?.img?.src || val?.img ? (
-                        <Image
+                        <OptimizedImage
                           src={
                             val?.imageDownloadUrl || val?.img?.src || val?.img
                           }
-                          alt=""
+                          alt="Award logo"
                           width={100}
                           height={100}
-                          unoptimized={true}
+                          skeletonVariant="rounded"
                           style={{
                             objectFit: "contain",
                             maxWidth: "100%",

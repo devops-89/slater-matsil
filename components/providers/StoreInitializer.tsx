@@ -128,6 +128,12 @@ export default function StoreInitializer({
   }, [pageType, apiData]);
 
   useEffect(() => {
+    const hasSsrData =
+      apiData && Object.values(apiData).some((value) => Boolean(value));
+    if (!hasSsrData) {
+      fetchFreshPageData(pageType);
+    }
+
     // Refetch on tab focus or when tab becomes visible again
     const handleVisibilityChange = () => {
       if (document.visibilityState === "visible") {
@@ -151,7 +157,7 @@ export default function StoreInitializer({
       window.removeEventListener("focus", handleVisibilityChange);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
-  }, [pageType]);
+  }, [pageType, apiData]);
 
   return (
     <div

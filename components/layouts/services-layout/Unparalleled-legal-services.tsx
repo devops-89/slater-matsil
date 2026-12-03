@@ -2,8 +2,8 @@
 import { usePageData } from "@/store/usePageData";
 import { COLORS } from "@/utils/enum";
 import { tradeGothic } from "@/utils/fonts";
+import OptimizedImage from "@/components/widgets/common/OptimizedImage";
 import { Box, Container, Grid, Typography } from "@mui/material";
-import Image from "next/image";
 import { getValidImageUrl } from "@/utils/mappers/commonMapper";
 const UnParalleledLegalService = () => {
   const { details } = usePageData();
@@ -48,12 +48,12 @@ const UnParalleledLegalService = () => {
         justifyContent: { lg: "flex-end", xs: "center" },
       }}
     >
-      <Image
+      <OptimizedImage
         src={getValidImageUrl(unparalled?.img)}
-        alt=""
+        alt="Unparalleled legal services"
         width={800}
         height={400}
-        
+        sizes="(max-width: 900px) 100vw, 33vw"
         style={{
           width: "100%",
           height: "auto",

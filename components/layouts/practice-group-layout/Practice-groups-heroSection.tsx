@@ -3,7 +3,7 @@ import { usePageData } from "@/store/usePageData";
 import { COLORS } from "@/utils/enum";
 import { adelle, tradeGothic } from "@/utils/fonts";
 import { Box, Container, Grid, Typography } from "@mui/material";
-import Image from "next/image";
+import OptimizedImage from "@/components/widgets/common/OptimizedImage";
 import { getUpdatedDetails } from "@/utils/storeUpdater";
 const PracticeGroupsHeroSection = ({ apiData }: { apiData?: any }) => {
   const { details: storeDetails } = usePageData();
@@ -71,11 +71,12 @@ const PracticeGroupsHeroSection = ({ apiData }: { apiData?: any }) => {
           <Grid container sx={{ mt: { lg: 0, xs: 3 } }}>
             <Grid size={{ lg: 12, xs: 12 }}>
               {(data?.imageDownloadUrl || data?.imageUrl) && (
-                <Image
+                <OptimizedImage
                   src={data?.imageDownloadUrl || data?.imageUrl || ""}
-                  alt="hero"
+                  alt="Practice groups hero"
                   width={1200}
                   height={600}
+                  sizes="(max-width: 1200px) 100vw, 1200px"
                   style={{
                     width: "100%",
                     height: "auto",

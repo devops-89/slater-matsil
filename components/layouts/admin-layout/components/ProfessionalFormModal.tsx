@@ -1,3 +1,4 @@
+import Image from "next/image";
 import BoldTextField from "./BoldTextField";
 import { COLORS } from "@/utils/enum";
 import { tradeGothic } from "@/utils/fonts";
@@ -183,8 +184,8 @@ export default function ProfessionalFormModal({
                             <Close fontSize="small" />
                           </IconButton>
                         </Box>
-                        <Box sx={{ height: "100%", width: "100%", borderRadius: "50%", overflow: "hidden" }}>
-                          <img src={cardData.imageDownloadUrl || cardData.imageUrl} alt="Preview" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                        <Box sx={{ position: "relative", height: "100%", width: "100%", borderRadius: "50%", overflow: "hidden" }}>
+                          <Image src={cardData.imageDownloadUrl || cardData.imageUrl || ""} alt="Preview" fill style={{ objectFit: "cover" }} />
                         </Box>
                       </Box>
                     ) : (

@@ -3,6 +3,7 @@ import HomeLayout from "../components/layouts/home";
 import StoreInitializer from "../components/providers/StoreInitializer";
 import { WEBSITE_DATA } from "@/public/data/website-data";
 import { mapBackendToHomepageState } from "@/utils/pageDataMapper";
+import { getBackendOrigin } from "@/utils/serverBackend";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 
 async function getHomeData() {
   try {
-    const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
+    const backendUrl = getBackendOrigin();
     const [res1, res3] = await Promise.all([
       fetch(`${backendUrl}/api/pages/1`, { cache: "no-store" }).catch(() => null),
       fetch(`${backendUrl}/api/pages/3`, { cache: "no-store" }).catch(() => null)

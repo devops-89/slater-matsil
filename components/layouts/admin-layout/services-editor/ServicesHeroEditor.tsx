@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 import { Box, Button, Divider, IconButton, Stack, TextField, Typography } from "@mui/material";
 import { Delete, Upload } from "@mui/icons-material";
 import { COLORS } from "@/utils/enum";
@@ -61,8 +62,7 @@ export const ServicesHeroEditor = ({ data, onChange, onDeleteMedia }: { data: an
 
         {(data?.imageDownloadUrl || data?.img || data?.imageUrl) && (
           <Box sx={{ mt: 2, position: "relative", width: 96, height: 96, borderRadius: 2, overflow: "hidden", border: "1px solid #ddd" }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={data?.imageDownloadUrl || (typeof data.img === 'string' ? data.img : data.img?.src) || (typeof data.imageUrl === 'string' ? data.imageUrl : data.imageUrl?.src)} alt="Services hero" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            <Image src={data?.imageDownloadUrl || (typeof data.img === 'string' ? data.img : data.img?.src) || (typeof data.imageUrl === 'string' ? data.imageUrl : data.imageUrl?.src) || ""} alt="Services hero" fill style={{ objectFit: "cover" }} />
             <IconButton
               size="small"
               color="error"

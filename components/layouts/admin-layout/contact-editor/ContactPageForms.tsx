@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { Box, Stack, TextField, Typography, Divider, Button } from "@mui/material";
 import { Upload } from "@mui/icons-material";
 import { adelle } from "@/utils/fonts";
@@ -81,7 +82,7 @@ const ContactHeroEditor = ({ data, onChange, onDeleteMedia }: any) => {
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, alignItems: 'flex-start' }}>
           {srcUrl && (
             <Box sx={{ width: 120, height: 80, borderRadius: 1, overflow: 'hidden', border: '1px solid #ddd', position: 'relative' }}>
-              <img src={srcUrl} alt="Hero" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <Image src={srcUrl} alt="Hero" fill style={{ objectFit: 'cover' }} />
               <MuiIconButton 
                 size="small" 
                 color="error" 

@@ -5,9 +5,9 @@ import { usePageData } from "@/store/usePageData";
 import { COLORS } from "@/utils/enum";
 import { adelle, tradeGothic } from "@/utils/fonts";
 import { getValidImageUrl } from "@/utils/mappers/commonMapper";
+import OptimizedImage from "@/components/widgets/common/OptimizedImage";
 import { Box, Card, CardContent, Container, Grid, Typography } from "@mui/material";
 import { DoNotDisturbOnOutlined, SecurityOutlined, ShieldOutlined } from "@mui/icons-material";
-import Image from "next/image";
 import React from "react";
 
 const CHOICE_ICONS = [
@@ -149,7 +149,7 @@ const AiChoice = () => {
               }}
             >
               {imageSrc && (
-                <Image
+                <OptimizedImage
                   src={imageSrc}
                   alt="Client Confidentiality and Data Protection"
                   fill

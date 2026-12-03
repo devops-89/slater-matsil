@@ -1,3 +1,4 @@
+import Image from "next/image";
 import BoldTextField from "./BoldTextField";
 import { COLORS } from "@/utils/enum";
 import { tradeGothic } from "@/utils/fonts";
@@ -243,11 +244,12 @@ export default function InsightFormModal({
                       </Box>
                     ) : heroData.profileImage ? (
                       <Box sx={{ position: "relative", mb: 2, height: 120, width: 120 }}>
-                        <Box sx={{ height: "100%", width: "100%", borderRadius: "50%", overflow: "hidden" }}>
-                          <img
+                        <Box sx={{ position: "relative", height: "100%", width: "100%", borderRadius: "50%", overflow: "hidden" }}>
+                          <Image
                             src={heroData.profileImage}
                             alt="Preview"
-                            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                            fill
+                            style={{ objectFit: "cover" }}
                           />
                         </Box>
                         <IconButton

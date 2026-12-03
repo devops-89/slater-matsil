@@ -8,10 +8,11 @@ export const metadata: Metadata = {
 };
 
 import StoreInitializer from "../../components/providers/StoreInitializer";
+import { getBackendOrigin } from "@/utils/serverBackend";
 
 async function getContactData() {
   try {
-    const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
+    const backendUrl = getBackendOrigin();
     const res = await fetch(`${backendUrl}/api/pages/10`, { cache: "no-store" }).catch(() => null);
     const data = res ? await res.json().catch(() => null) : null;
     return { data10: data?.data?.data || data?.data };

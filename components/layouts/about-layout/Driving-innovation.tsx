@@ -3,8 +3,8 @@ import drivingInnovation from "@/about/driving-vector.png";
 import { usePageData } from "@/store/usePageData";
 import { COLORS } from "@/utils/enum";
 import { adelle, tradeGothic } from "@/utils/fonts";
+import OptimizedImage from "@/components/widgets/common/OptimizedImage";
 import { Box, Container, Grid, Typography } from "@mui/material";
-import Image from "next/image";
 const DrivingInnovation = () => {
   const { details } = usePageData();
   return (
@@ -44,16 +44,17 @@ const DrivingInnovation = () => {
             )}
           </Grid>
           <Grid size={{ lg: 6, xs: 12 }}>
-            <Image
+            <OptimizedImage
               src={
                 details?.aboutPage?.drivingInnovationEverywhere?.imageDownloadUrl ||
                 details?.aboutPage?.drivingInnovationEverywhere?.img ||
                 drivingInnovation
               }
-              alt=""
+              fallbackSrc={drivingInnovation}
+              alt="Driving innovation"
               width={600}
               height={600}
-              
+              sizes="(max-width: 900px) 100vw, 50vw"
               style={{ width: "100%", height: "auto" }}
             />
           </Grid>

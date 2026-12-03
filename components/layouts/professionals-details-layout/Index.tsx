@@ -256,19 +256,20 @@ const ProfessionalDetailsLayout = ({
       <TabSection />
 
       {/* Navigation Buttons */}
-      <Container maxWidth="lg" sx={{ mt: 10, mb: 6 }}>
+      <Container maxWidth="lg" sx={{ mt: { xs: 6, md: 10 }, mb: 6 }}>
         <Stack
-          direction="row"
+          direction={{ xs: "column", sm: "row" }}
           justifyContent="space-between"
-          alignItems="center"
+          alignItems={{ xs: "stretch", sm: "center" }}
+          spacing={{ xs: 3, sm: 2 }}
           sx={{
-            py: 4,
+            py: { xs: 3, sm: 4 },
             borderTop: `1px solid ${COLORS.PRIMARY_BLUE}20`,
             borderBottom: `1px solid ${COLORS.PRIMARY_BLUE}20`,
           }}
         >
           {/* Previous */}
-          <Box sx={{ minWidth: "200px" }}>
+          <Box sx={{ minWidth: { xs: 0, sm: "200px" }, flex: 1 }}>
             {prevProfessional && (
               <Link
                 href={`/professionals/${generateProfessionalSlug(
@@ -284,6 +285,7 @@ const ProfessionalDetailsLayout = ({
                     sx={{
                       width: 44,
                       height: 44,
+                      flexShrink: 0,
                       borderRadius: "50%",
                       border: `2px solid ${COLORS.PRIMARY_BLUE}`,
                       display: "flex",
@@ -327,7 +329,7 @@ const ProfessionalDetailsLayout = ({
           </Box>
 
           {/* Next */}
-          <Box sx={{ minWidth: "200px", textAlign: "right" }}>
+          <Box sx={{ minWidth: { xs: 0, sm: "200px" }, flex: 1, textAlign: { xs: "left", sm: "right" } }}>
             {nextProfessional && (
               <Link
                 href={`/professionals/${generateProfessionalSlug(
@@ -338,12 +340,12 @@ const ProfessionalDetailsLayout = ({
                 style={{ textDecoration: "none" }}
               >
                 <Stack
-                  direction="row"
+                  direction={{ xs: "row-reverse", sm: "row" }}
                   alignItems="center"
-                  justifyContent="flex-end"
+                  justifyContent={{ xs: "flex-end", sm: "flex-end" }}
                   spacing={1.5}
                 >
-                  <Box sx={{ textAlign: "right" }}>
+                  <Box sx={{ textAlign: { xs: "left", sm: "right" } }}>
                     <Typography
                       sx={{
                         fontSize: 11,
@@ -373,6 +375,7 @@ const ProfessionalDetailsLayout = ({
                     sx={{
                       width: 44,
                       height: 44,
+                      flexShrink: 0,
                       borderRadius: "50%",
                       border: `2px solid ${COLORS.PRIMARY_BLUE}`,
                       display: "flex",

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { cache } from "react";
+import { preload } from "react-dom";
 import { Box } from "@mui/material";
 import InsightsDetailsLayout from "@/components/layouts/insights-details-layout/Index";
 import InsightDetailsStoreInitializer from "@/components/providers/InsightDetailsStoreInitializer";
@@ -41,7 +43,7 @@ function findStaticInsight(slug: string) {
 async function fetchBackendInsightsList(backendUrl: string) {
   const listRes = await fetch(
     `${backendUrl}/api/insights/all?limit=1000&orderType=asc`,
-    { cache: "no-store" }
+    { next: { revalidate: 60 } }
   ).catch(() => null);
   if (!listRes) return { ok: false, insights: [] as any[] };
   if (!listRes.ok) return { ok: false, insights: [] as any[] };
@@ -54,7 +56,7 @@ async function fetchBackendInsightsList(backendUrl: string) {
   return { ok: true, insights };
 }
 
-async function getInsightData(
+const getInsightData = cache(async function getInsightData(
   rawSlug: string
 ): Promise<{
   insight: any;
@@ -158,7 +160,7 @@ async function getInsightData(
     console.error("Error fetching insight data", error);
     return { insight: null, navigation: emptyNav, definitelyNotFound: false };
   }
-}
+});
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const resolvedParams = await params;
@@ -192,6 +194,13 @@ export default async function InsightDetailPage({ params }: Props) {
 
   if (!insight && definitelyNotFound) {
     notFound();
+  }
+
+  if (insight?.hero?.profileImage && typeof insight.hero.profileImage === "string") {
+    preload(insight.hero.profileImage, {
+      as: "image",
+      fetchPriority: "high",
+    });
   }
 
   return (

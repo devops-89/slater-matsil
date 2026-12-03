@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { Box, Stack, TextField, Typography, Divider, Button, IconButton } from "@mui/material";
 import { Add, Delete } from "@mui/icons-material";
 import { COLORS } from "@/utils/enum";
@@ -116,7 +117,7 @@ export function CareersWorkWithUsEditor({ data, onChange, onDeleteMedia }: any) 
         </Button>
         {data?.section_img && (
           <Box sx={{ mt: 2, position: "relative", width: 120, height: 120, borderRadius: 2, overflow: "hidden", border: "1px solid rgba(0,0,0,0.1)" }}>
-            <img src={typeof data.section_img === 'string' ? data.section_img : data.section_img?.src} alt="Section" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            <Image src={typeof data.section_img === 'string' ? data.section_img : data.section_img?.src} alt="Section" fill style={{ objectFit: "cover" }} />
             <IconButton
               size="small"
               color="error"

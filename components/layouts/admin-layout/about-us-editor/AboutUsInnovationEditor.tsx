@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from "next/image";
 import { Box, Button, Card, Stack, TextField, Typography, Grid, Accordion, AccordionSummary, AccordionDetails, IconButton } from "@mui/material";
 import { ExpandMore, Delete, Save, Upload } from "@mui/icons-material";
 import { COLORS } from "@/utils/enum";
@@ -58,8 +59,8 @@ export const AboutUsInnovationEditor = ({ data, onChange, onDeleteMedia }: any) 
           </Button>
         </Box>
         {(data.imageDownloadUrl || data.img) && (
-          <Box sx={{ mt: 2, position: "relative", width: "100%", borderRadius: 1, overflow: "hidden", border: "1px solid #ddd" }}>
-            <img src={data.imageDownloadUrl || data.img?.src || data.img} alt="Preview" style={{ width: "100%", maxHeight: "150px", objectFit: "cover" }} />
+          <Box sx={{ mt: 2, position: "relative", width: "100%", height: 150, borderRadius: 1, overflow: "hidden", border: "1px solid #ddd" }}>
+            <Image src={data.imageDownloadUrl || data.img?.src || data.img} alt="Preview" fill style={{ objectFit: "cover" }} />
             <IconButton
               size="small"
               color="error"

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Image from "next/image";
 import { Box, Button, Divider, IconButton, Stack, TextField, Typography } from "@mui/material";
 import { Delete, Upload, Add } from "@mui/icons-material";
 import { COLORS } from "@/utils/enum";
@@ -126,8 +127,7 @@ export const InsightsQuickLinksEditor = ({ data, onChange, onDeleteMedia }: { da
               </Box>
               {link.img && (
                 <Box sx={{ mt: 2, position: "relative", width: 64, height: 64, borderRadius: 1, overflow: "hidden", border: "1px solid #ddd", backgroundColor: "#ECF8F8" }}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={typeof link.img === 'string' ? link.img : (link.img?.src || link.img)} alt="link icon" style={{ width: "100%", height: "100%", objectFit: "contain", padding: "8px" }} />
+                  <Image src={typeof link.img === 'string' ? link.img : (link.img?.src || link.img)} alt="link icon" fill style={{ objectFit: "contain", padding: "8px" }} />
                   <IconButton
                     size="small"
                     color="error"

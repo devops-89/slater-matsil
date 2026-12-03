@@ -58,8 +58,8 @@ export const AboutUsHeroEditor = ({ data, onChange, onDeleteMedia }: any) => {
 
 
         {(data.videoDownloadUrl || "https://q2mvljsahlkv8cmn.public.blob.vercel-storage.com/SlaterMatsil%20Website%20Video%20%28online-video-cutter.com%29.mp4") ? (
-          <Box sx={{ mt: 2, position: "relative", width: "100%", borderRadius: 1, overflow: "hidden", border: "1px solid #ddd" }}>
-            <video src={data.videoDownloadUrl || data.videoUrl} controls style={{ width: "100%", maxHeight: "250px", objectFit: "cover", display: "block" }} />
+          <Box sx={{ mt: 2, position: "relative", width: "100%", aspectRatio: "16 / 9", maxHeight: "250px", borderRadius: 1, overflow: "hidden", border: "1px solid #ddd", bgcolor: "#0D3B46" }}>
+            <video src={data.videoDownloadUrl || data.videoUrl} controls preload="metadata" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
             <IconButton
               size="small"
               color="error"

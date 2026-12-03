@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Image from "next/image";
 import BoldTextField from "./BoldTextField";
 import { COLORS } from "@/utils/enum";
 import { tradeGothic } from "@/utils/fonts";
@@ -377,9 +378,11 @@ export default function BlogFormModal({
                           >
                             <Close fontSize="small" color="error" />
                           </IconButton>
-                          <img
+                          <Image
                             src={cardData.cardImage}
                             alt="Preview"
+                            width={180}
+                            height={120}
                             style={{
                               height: "100%",
                               width: "auto",
@@ -611,18 +614,18 @@ export default function BlogFormModal({
                           </Box>
                           <Box
                             sx={{
+                              position: "relative",
                               borderRadius: "50%",
                               overflow: "hidden",
                               height: "100%",
                               width: "100%",
                             }}
                           >
-                            <img
+                            <Image
                               src={heroData.authorImage}
                               alt="Author Thumbnail"
+                              fill
                               style={{
-                                width: "100%",
-                                height: "100%",
                                 objectFit: "cover",
                               }}
                             />

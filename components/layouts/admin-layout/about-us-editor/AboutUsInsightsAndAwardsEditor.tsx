@@ -3,6 +3,7 @@ import { adelle } from "@/utils/fonts";
 import { Delete, Upload } from "@mui/icons-material";
 import { Box, Button, Card, CircularProgress, Stack, TextField, Typography } from "@mui/material";
 import React from 'react';
+import Image from "next/image";
 
 
 import { MediaControllers } from "@/api/mediaControllers";
@@ -93,7 +94,11 @@ export const AboutUsInsightsAndAwardsEditor = ({ insightsData, awardsData, updat
 
           {(awardsData.awards_img || []).map((award: any, i: number) => (
             <Card key={i} sx={{ p: 2, display: "flex", flexDirection: "column", alignItems: "center", gap: 2, width: 200 }}>
-              <img src={award.imageDownloadUrl} alt={`Logo ${i+1}`} style={{ height: "60px", objectFit: "contain" }} />
+              {award.imageDownloadUrl && (
+                <Box sx={{ position: "relative", width: "100%", height: 60 }}>
+                  <Image src={award.imageDownloadUrl} alt={`Logo ${i+1}`} fill style={{ objectFit: "contain" }} />
+                </Box>
+              )}
               <Stack direction="row" spacing={1}>
                 <Button component="label" variant="outlined" size="small" startIcon={uploadingIndex === i ? <CircularProgress size={16} /> : undefined} sx={{ whiteSpace: "nowrap" }} disabled={uploadingIndex === i}>
                   {uploadingIndex === i ? "..." : "Edit"}

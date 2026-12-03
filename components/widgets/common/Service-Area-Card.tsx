@@ -1,8 +1,8 @@
 import { COLORS } from "@/utils/enum";
 import { adelle, georgia, inter } from "@/utils/fonts";
 import { SERVICES_AREAS_DATA } from "@/utils/types";
+import OptimizedImage from "@/components/widgets/common/OptimizedImage";
 import { Box, Typography } from "@mui/material";
-import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
@@ -15,6 +15,8 @@ const ServiceAreaCard = ({
   serialNumber,
   slug,
 }: SERVICES_AREAS_DATA) => {
+  const resolvedSrc = getValidImageUrl(img);
+
   return (
     <Box
       sx={{
@@ -40,14 +42,16 @@ const ServiceAreaCard = ({
         },
       }}
     >
-      <Box sx={{ textAlign: "center", minHeight: 100 }}>
-        {img ? (
-          <Image
-            src={getValidImageUrl(img)}
-            alt=""
+      <Box sx={{ textAlign: "center", minHeight: 100, display: "flex", justifyContent: "center" }}>
+        {resolvedSrc ? (
+          <OptimizedImage
+            src={resolvedSrc}
+            alt={title || ""}
             width={100}
             height={100}
-            style={{ width: 100, height: 100 }}
+            skeletonVariant="circular"
+            containerSx={{ width: 100, height: 100 }}
+            style={{ width: 100, height: 100, objectFit: "contain" }}
           />
         ) : (
           <Box

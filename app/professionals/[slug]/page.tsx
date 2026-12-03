@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import ProfessionalDetailsLayout from "@/components/layouts/professionals-details-layout/Index";
 import { generateSlug, generateProfessionalSlug } from "@/utils/generateSlug";
 import { formatProfessionalDisplayName } from "@/utils/mappers/firmProfessionalsMapper";
+import { getBackendOrigin } from "@/utils/serverBackend";
 import { Box } from "@mui/material";
 
 export const revalidate = 60;
@@ -13,7 +14,7 @@ type Props = {
 async function getProfessionalData(idOrSlug: string) {
   try {
     if (!idOrSlug) return null;
-    const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
+    const backendUrl = getBackendOrigin();
 
     // 1. If it's a numeric ID, fetch directly by ID
     const isNumeric = !isNaN(Number(idOrSlug)) && idOrSlug.trim() !== "";

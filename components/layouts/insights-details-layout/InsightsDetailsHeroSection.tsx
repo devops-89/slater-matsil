@@ -11,7 +11,7 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
-import Image from "next/image";
+import OptimizedImage from "@/components/widgets/common/OptimizedImage";
 import {
   Email as EmailIcon,
   Phone as PhoneIcon,
@@ -90,19 +90,22 @@ const InsightsDetailsHeroSection = ({ data: propData }: InsightsDetailsHeroSecti
                   <Box
                     sx={{
                       position: "relative",
-                      width: { xs: 500, md: 400 },
-                      height: { xs: 500, md: 400 },
+                      width: { xs: 240, sm: 320, md: 400 },
+                      height: { xs: 240, sm: 320, md: 400 },
                       flexShrink: 0,
                       borderRadius: "50%",
                       overflow: "hidden",
-                      bgcolor: COLORS.PRIMARY_BLUE,
+                      bgcolor: "#ECF8F8",
                       boxShadow: "0 20px 40px rgba(0,0,0,0.1)",
                     }}
                   >
-                    <Image
+                    <OptimizedImage
                       src={hero.profileImage}
-                      alt={hero.name}
+                      alt={hero.name || "Profile"}
                       fill
+                      sizes="(max-width: 600px) 240px, (max-width: 900px) 320px, 400px"
+                      skeletonVariant="circular"
+                      skeletonBg="rgba(13, 95, 110, 0.12)"
                       style={{
                         objectFit: "contain",
                         objectPosition: "center",
@@ -203,10 +206,11 @@ const InsightsDetailsHeroSection = ({ data: propData }: InsightsDetailsHeroSecti
                     mt: { xs: 2, lg: 0 },
                   }}
                 >
-                  <Image
+                  <OptimizedImage
                     src={hero.badgeImage}
                     alt="Ranking badge"
                     fill
+                    sizes="(max-width: 900px) 240px, 360px"
                     style={{ objectFit: "contain" }}
                   />
                 </Box>

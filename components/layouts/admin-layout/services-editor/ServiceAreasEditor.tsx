@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { 
   Box, Button, Typography, Grid, IconButton,
   Dialog, DialogActions, DialogContent, DialogTitle, TextField, Stack, CircularProgress
@@ -326,11 +327,11 @@ export const ServiceAreasEditor = ({ data, onChange, onDeleteMedia }: { data: an
               </Box>
               {(iconPreviewUrl || formData.imageDownloadUrl || (formData as any).imageUrl || formData.img) && (
                 <Box sx={{ mt: 2, position: "relative", width: 100, height: 100, borderRadius: 2, overflow: "hidden", border: "1px solid rgba(0,0,0,0.12)", bgcolor: "#fafafa" }}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={iconPreviewUrl || (formData as any).imageDownloadUrl || (typeof formData.img === "string" ? formData.img : (formData.img as any)?.src) || (typeof (formData as any).imageUrl === 'string' ? (formData as any).imageUrl : (formData as any).imageUrl?.src)}
+                  <Image
+                    src={iconPreviewUrl || (formData as any).imageDownloadUrl || (typeof formData.img === "string" ? formData.img : (formData.img as any)?.src) || (typeof (formData as any).imageUrl === 'string' ? (formData as any).imageUrl : (formData as any).imageUrl?.src) || ""}
                     alt="Service icon"
-                    style={{ width: "100%", height: "100%", objectFit: "contain" }}
+                    fill
+                    style={{ objectFit: "contain" }}
                   />
                   <IconButton
                     size="small"
@@ -383,15 +384,14 @@ export const ServiceAreasEditor = ({ data, onChange, onDeleteMedia }: { data: an
                     justifyContent: "center"
                   }}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={heroPreviewUrl || formData.heroImageDownloadUrl || formData.heroImg || formData.heroImageUrl}
+                  <Image
+                    src={heroPreviewUrl || formData.heroImageDownloadUrl || formData.heroImg || formData.heroImageUrl || ""}
                     alt="Details Hero Banner"
-                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                    onError={(e) => {
-                      const target = e.target as HTMLImageElement;
-                      if (formData.heroImg && target.src !== formData.heroImg) {
-                        target.src = formData.heroImg;
+                    fill
+                    style={{ objectFit: "cover" }}
+                    onError={() => {
+                      if (formData.heroImg && heroPreviewUrl !== formData.heroImg) {
+                        setHeroPreviewUrl(formData.heroImg);
                       }
                     }}
                   />

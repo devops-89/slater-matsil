@@ -23,6 +23,7 @@ import {
 } from "@mui/material";
 import { Close, Download } from "@mui/icons-material";
 import Image from "next/image";
+import OptimizedImage from "@/components/widgets/common/OptimizedImage";
 import { useState } from "react";
 
 const ProfessionalsDetailsHeroSection = ({ onImageLoad }: { onImageLoad?: () => void }) => {
@@ -281,16 +282,17 @@ const ProfessionalsDetailsHeroSection = ({ onImageLoad }: { onImageLoad?: () => 
                   right: { xs: "0", md: "-10%", lg: "-10%" },
                 }}
               >
-                <Image
+                <OptimizedImage
                   src={heroImg}
                   alt={data?.professionals_Details_HeroSection?.name || ""}
                   fill
+                  sizes="(max-width: 900px) 100vw, 50vw"
+                  hideSkeleton
                   style={{
                     objectFit: phone ? "contain" : "contain", 
                     objectPosition: usingMobileImageStyles(phone),
                   }}
                   priority
-                  unoptimized
                   onLoad={onImageLoad}
                   onError={onImageLoad}
                 />

@@ -1,7 +1,7 @@
 import { COLORS } from "@/utils/enum";
 import { tradeGothic } from "@/utils/fonts";
+import OptimizedImage from "@/components/widgets/common/OptimizedImage";
 import { Box, Button, Typography } from "@mui/material";
-import Image from "next/image";
 import Link from "next/link";
 
 interface LeaderCardProps {
@@ -46,12 +46,12 @@ const LeaderCard = ({
         }}
       >
         {img ? (
-          <Image
+          <OptimizedImage
             src={img}
             alt={name}
             fill
-            
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            containerSx={{ position: "absolute", inset: 0 }}
             style={{
               objectFit: "cover",
               objectPosition: "top center",

@@ -3,7 +3,7 @@ import React from "react";
 import { Box, Container, Grid, Typography } from "@mui/material";
 import { usePageData } from "@/store/usePageData";
 import { adelle, tradeGothic } from "@/utils/fonts";
-import Image from "next/image";
+import OptimizedImage from "@/components/widgets/common/OptimizedImage";
 import { COLORS } from "@/utils/enum";
 import StarBox from "@/components/widgets/common/Star-box";
 
@@ -33,12 +33,12 @@ const WhoWeServeAbout = () => {
                 }
               </Typography>
               {details?.whoWeServePage?.whoWeServeAboutSection?.img && (
-                <Image
+                <OptimizedImage
                   src={details?.whoWeServePage?.whoWeServeAboutSection?.img}
-                  alt={""}
+                  alt="Who we serve"
                   width={800}
                   height={600}
-                  
+                  sizes="(max-width: 900px) 100vw, 50vw"
                   style={{ width: "100%", height: "auto" }}
                 />
               )}

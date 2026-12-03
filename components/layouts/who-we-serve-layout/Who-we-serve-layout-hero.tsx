@@ -2,8 +2,8 @@
 import { usePageData } from "@/store/usePageData";
 import { COLORS } from "@/utils/enum";
 import { adelle, tradeGothic } from "@/utils/fonts";
+import OptimizedImage from "@/components/widgets/common/OptimizedImage";
 import { Box, Container, Grid, Typography } from "@mui/material";
-import Image from "next/image";
 import { getUpdatedDetails } from "@/utils/storeUpdater";
 const WhoWeServeLayoutHero = ({ apiData }: { apiData?: any }) => {
   const { details: storeDetails } = usePageData();
@@ -79,11 +79,11 @@ const WhoWeServeLayoutHero = ({ apiData }: { apiData?: any }) => {
             <Grid size={{ lg: 6, xs: 12 }}>
               {details?.whoWeServePage?.whoWeServepageHeroSection?.img && (
                 <Box sx={{ width: "100%", aspectRatio: "4/3", position: "relative" }}>
-                  <Image
+                  <OptimizedImage
                     src={details?.whoWeServePage?.whoWeServepageHeroSection?.img}
-                    alt=""
+                    alt="Who we serve hero"
                     fill
-                    
+                    sizes="(max-width: 900px) 100vw, 50vw"
                     style={{ objectFit: "cover", borderRadius: 20 }}
                     priority
                   />

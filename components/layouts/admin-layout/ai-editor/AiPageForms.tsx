@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import Image from "next/image";
 import {
   Box,
   Button,
@@ -81,7 +82,7 @@ const ImageUploaderField = ({
               position: "relative",
             }}
           >
-            <img src={imageSrc} alt="Preview" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            <Image src={imageSrc} alt="Preview" fill style={{ objectFit: "cover" }} />
             <IconButton
               size="small"
               onClick={handleRemove}
